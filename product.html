@@ -278,15 +278,20 @@
     }
 
     if (!window.supabaseClient) {
-      content.textContent = "Nepodařilo se připojit k obchodu.";
-      return;
-    }
+      const client = typeof supabaseClient !== "undefined"
+  ? supabaseClient
+  : window.supabaseClient;
 
-    const { data: product, error } = await window.supabaseClient
-      .from("store_products")
-      .select("id, name, description, image_url, selling_price, category")
-      .eq("id", productId)
-      .single();
+if (!client) {
+  content.textContent = "Nepodařilo se připojit k obchodu.";
+  return;
+}
+
+const { data: product, error } = await client
+  .from("store_products")
+  .select("id, name, description, image_url, selling_price, category")
+  .eq("id", productId)
+  .single();
 
     if (error || !product) {
       content.textContent = "Produkt se nepodařilo načíst.";
