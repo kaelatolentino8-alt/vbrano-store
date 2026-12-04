@@ -1,0 +1,18 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "vbráno. Starter",
+    "theme_version": "1.0.0",
+    "theme_author": "vbráno.",
+    "theme_documentation_url": "https://help.shopify.com/",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand settings",
+    "settings": [
+      {"type":"color","id":"color_accent","label":"Accent colour","default":"#e4572e"},
+      {"type":"color","id":"color_dark","label":"Dark colour","default":"#182338"},
+      {"type":"text","id":"announcement","label":"Announcement bar text","default":"Praktické produkty pro každý den"}
+    ]
+  }
+]
