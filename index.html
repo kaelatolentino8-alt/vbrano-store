@@ -505,11 +505,11 @@ function render() {
           <div class="name">${escapeHTML(p.name)}</div>
           <div class="price">${money(p.price)}</div>
 
-          <div class="product-actions">
-            <button type="button" class="btn line"
-              onclick="openProduct('${escapeHTML(p.id)}')">
-              ${t.details}
-            </button>
+         <button type="button" class="btn line"
+          onclick="event.stopPropagation(); openProduct(this.dataset.id)"
+          data-id="${escapeHTML(p.id)}">
+          ${t.details}
+        </button>
 
             <button type="button" class="btn"
               onclick="change('${escapeHTML(p.id)}',1)">
