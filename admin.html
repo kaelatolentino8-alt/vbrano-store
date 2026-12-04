@@ -285,34 +285,6 @@ document.getElementById("productForm").addEventListener("submit", async event =>
 
 
 
-  if (
-    !product.name ||
-    !product.supplier_url ||
-    !Number.isFinite(product.supplier_price) ||
-    !Number.isFinite(product.shipping_cost) ||
-    product.supplier_price < 0 ||
-    product.shipping_cost < 0
-  ) {
-    showMessage("Please check the product details and prices.", true);
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("products")
-    .insert(product);
-
-  if (error) {
-    showMessage(error.message, true);
-    return;
-  }
-
-  document.getElementById("productForm").reset();
-  document.getElementById("shippingCost").value = 0;
-  calculatePrice();
-
-  showMessage("Product saved for review!");
-  await loadProducts();
-});
 
 async function loadProducts() {
   const list = document.getElementById("productList");
