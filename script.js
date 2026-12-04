@@ -1,96 +1,120 @@
 
-
 const products = [
   {
     id: 1,
     name: "Horkovzdušná fritéza",
     english: "Air Fryer",
-    price: 1490,
     category: "Kitchen",
-    image: "https://images.unsplash.com/photo-1648130815882-22c6b7b0c1a8?w=600"
+    price: 1490,
+    image: "https://images.unsplash.com/photo-1648130812605-9d4e4b7f4e1f?auto=format&fit=crop&w=700&q=80",
+    description: "Připravujte oblíbená jídla s minimem oleje."
   },
   {
     id: 2,
-    name: "Automatický kávovar",
+    name: "Kávovar",
     english: "Coffee Machine",
-    price: 2290,
     category: "Kitchen",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+    price: 2290,
+    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80",
+    description: "Užijte si kvalitní kávu každý den."
   },
   {
     id: 3,
-    name: "Bezdrátový vysavač",
+    name: "Tyčový vysavač",
     english: "Cordless Vacuum",
-    price: 3190,
     category: "Cleaning",
-    image: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600"
+    price: 3190,
+    image: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80",
+    description: "Praktický pomocník pro každodenní úklid."
   },
   {
     id: 4,
     name: "Rychlovarná konvice",
     english: "Electric Kettle",
-    price: 690,
     category: "Kitchen",
-    image: "https://images.unsplash.com/photo-1594213114663-d94db9b171e3?w=600"
+    price: 690,
+    image: "https://images.unsplash.com/photo-1608181831718-c9e8e8f1c7d4?auto=format&fit=crop&w=700&q=80",
+    description: "Rychlá příprava horké vody."
   },
   {
     id: 5,
     name: "Čistička vzduchu",
     english: "Air Purifier",
-    price: 1890,
     category: "Comfort",
-    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600"
+    price: 1890,
+    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
+    description: "Pomozte udržet vzduch ve své domácnosti čistší."
   },
   {
     id: 6,
-    name: "Stolní mixér",
+    name: "Mixér",
     english: "Blender",
-    price: 990,
     category: "Kitchen",
-    image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600"
+    price: 990,
+    image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=80",
+    description: "Ideální na smoothie, polévky i omáčky."
   },
   {
     id: 7,
     name: "Parní mop",
     english: "Steam Mop",
-    price: 1590,
     category: "Cleaning",
-    image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600"
+    price: 1590,
+    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80",
+    description: "Usnadněte si úklid podlah."
   },
   {
     id: 8,
     name: "Zvlhčovač vzduchu",
     english: "Humidifier",
-    price: 890,
     category: "Comfort",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
+    price: 890,
+    image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=700&q=80",
+    description: "Příjemnější prostředí pro váš domov."
   }
 ];
 
 let cart = [];
-let english = false;
-let selectedCategory = "All";
+let currentCategory = "All";
+let currentLanguage = "cs";
 
-const productGrid = document.getElementById("productGrid");
-const cartCount = document.getElementById("cartCount");
-const cartItems = document.getElementById("cartItems");
-const cartDrawer = document.getElementById("cartDrawer");
-const cartOverlay = document.getElementById("cartOverlay");
+const translations = {
+  cs: {
+    search: "Hledat produkty...",
+    add: "Přidat do košíku",
+    cart: "Nákupní košík",
+    empty: "Váš košík je zatím prázdný.",
+    subtotal: "Mezisoučet",
+    checkout: "Pokračovat k objednávce",
+    noProducts: "Nebyly nalezeny žádné produkty.",
+    demo: "Toto je pouze ukázkový obchod. Objednávky zatím nejsou aktivní."
+  },
+  en: {
+    search: "Search products...",
+    add: "Add to cart",
+    cart: "Shopping cart",
+    empty: "Your cart is currently empty.",
+    subtotal: "Subtotal",
+    checkout: "Proceed to checkout",
+    noProducts: "No products found.",
+    demo: "This is a demo store. Orders are not available yet."
+  }
+};
 
-function money(price) {
-  return price.toLocaleString("cs-CZ") + " Kč";
-}
+const money = amount =>
+  amount.toLocaleString("cs-CZ") + " Kč";
 
 function renderProducts() {
-  const search = document.getElementById("searchInput")
-    .value.toLowerCase().trim();
+  const grid = document.getElementById("productGrid");
+  if (!grid) return;
 
-  const sort = document.getElementById("sortProducts").value;
+  const search = document.getElementById("searchInput")?.value
+    .toLowerCase().trim() || "";
 
   let filtered = products.filter(product => {
     const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+      currentCategory === "All" ||
+      product.category === currentCategory;
 
     const matchesSearch =
       product.name.toLowerCase().includes(search) ||
@@ -99,36 +123,36 @@ function renderProducts() {
     return matchesCategory && matchesSearch;
   });
 
-  if (sort === "low") {
-    filtered.sort((a, b) => a.price - b.price);
-  } else if (sort === "high") {
-    filtered.sort((a, b) => b.price - a.price);
-  } else if (sort === "name") {
-    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  const sort = document.getElementById("sortProducts")?.value;
+
+  if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+  if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+  if (sort === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name, "cs"));
   }
 
   document.getElementById("productCount").textContent =
-    english
-      ? filtered.length + " products found"
-      : filtered.length + " produktů nalezeno";
+    filtered.length;
 
-  document.getElementById("noProducts").hidden =
-    filtered.length !== 0;
+  document.getElementById("noProducts").style.display =
+    filtered.length ? "none" : "block";
 
-  productGrid.innerHTML = filtered.map(product => `
+  grid.innerHTML = filtered.map(product => `
     <article class="product-card">
-      <img
-        src="${product.image}"
-        alt="${product.name}"
-        loading="lazy"
-        onerror="this.style.display='none'"
-      >
+      <div class="product-image">
+        <img src="${product.image}" alt="${product.name}"
+          loading="lazy"
+          onerror="this.style.display='none'">
+      </div>
       <div class="product-info">
-        <h3>${english ? product.english : product.name}</h3>
-        <p class="product-price">${money(product.price)}</p>
-        <button class="add-button" onclick="addToCart(${product.id})">
-          ${english ? "Add to cart" : "Přidat do košíku"}
-        </button>
+        <h3>${currentLanguage === "cs" ? product.name : product.english}</h3>
+        <p>${product.description}</p>
+        <div class="product-bottom">
+          <strong>${money(product.price)}</strong>
+          <button onclick="addToCart(${product.id})">
+            ${translations[currentLanguage].add}
+          </button>
+        </div>
       </div>
     </article>
   `).join("");
@@ -138,135 +162,114 @@ function addToCart(id) {
   const product = products.find(item => item.id === id);
   if (!product) return;
 
-  cart.push(product);
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+
   updateCart();
+  openCart();
 }
 
-function removeFromCart(index) {
-  cart.splice(index, 1);
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
   updateCart();
 }
 
 function updateCart() {
-  cartCount.textContent = cart.length;
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
 
-  if (cart.length === 0) {
-    cartItems.innerHTML = `
-      <p>${english ? "Your cart is empty." : "Váš košík je zatím prázdný."}</p>
-    `;
-  } else {
-    cartItems.innerHTML = cart.map((product, index) => `
-      <div class="cart-item">
-        <span>${english ? product.english : product.name}<br>
-        ${money(product.price)}</span>
-        <button onclick="removeFromCart(${index})">
-          ${english ? "Remove" : "Odebrat"}
-        </button>
-      </div>
-    `).join("");
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartSubtotal").textContent = money(subtotal);
+
+  const cartItems = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    cartItems.innerHTML = `<p>${translations[currentLanguage].empty}</p>`;
+    return;
   }
 
-  const total = cart.reduce((sum, product) => sum + product.price, 0);
-
-  document.getElementById("cartSubtotal").textContent = money(total);
+  cartItems.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${currentLanguage === "cs" ? item.name : item.english}</strong>
+        <p>${item.quantity} × ${money(item.price)}</p>
+      </div>
+      <button onclick="removeFromCart(${item.id})">×</button>
+    </div>
+  `).join("");
 }
 
 function openCart() {
-  cartDrawer.classList.add("open");
-  cartOverlay.classList.add("open");
+  document.getElementById("cartOverlay").classList.add("open");
+  document.getElementById("cartDrawer").classList.add("open");
 }
 
 function closeCart() {
-  cartDrawer.classList.remove("open");
-  cartOverlay.classList.remove("open");
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.getElementById("cartDrawer").classList.remove("open");
 }
 
-document.getElementById("cartButton").addEventListener("click", openCart);
-document.getElementById("closeCart").addEventListener("click", closeCart);
-cartOverlay.addEventListener("click", closeCart);
-
-document.getElementById("searchInput").addEventListener("input", renderProducts);
-
-document.getElementById("searchButton").addEventListener("click", renderProducts);
-
-document.getElementById("sortProducts").addEventListener("change", renderProducts);
-
-document.querySelectorAll(".category-card").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCategory = button.dataset.category;
-    renderProducts();
-    document.getElementById("products").scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-});
-
-document.getElementById("languageToggle").addEventListener("click", () => {
-  english = !english;
+function changeLanguage() {
+  currentLanguage = currentLanguage === "cs" ? "en" : "cs";
 
   document.getElementById("languageToggle").textContent =
-    english ? "CZ" : "EN";
-
-  document.querySelectorAll(".main-nav a").forEach((link, index) => {
-    link.textContent = english
-      ? ["Home", "Categories", "All products", "About us"][index]
-      : ["Domů", "Kategorie", "Všechny produkty", "O nás"][index];
-  });
+    currentLanguage === "cs" ? "EN" : "CZ";
 
   document.getElementById("searchInput").placeholder =
-    english ? "What are you looking for?" : "Co právě hledáte?";
+    translations[currentLanguage].search;
 
-  document.querySelector(".hero h1").textContent =
-    english
-      ? "Choose smarter. Live more comfortably."
-      : "Vybírejte chytře. Žijte pohodlněji.";
-
-  document.querySelector(".hero-content > p:not(.eyebrow)").textContent =
-    english
-      ? "Discover practical appliances that make everyday life easier."
-      : "Objevte praktické spotřebiče, které vám usnadní každodenní život.";
-
-  document.querySelector(".primary-button").textContent =
-    english ? "Explore products →" : "Prohlédnout nabídku →";
-
-  document.querySelector("#categories h2").textContent =
-    english ? "Popular categories" : "Oblíbené kategorie";
-
-  document.querySelector("#products h2").textContent =
-    english ? "Discover our products" : "Objevte naše produkty";
-
-  document.querySelector("#about h2").textContent =
-    english ? "A selection that makes sense." : "Výběr, který dává smysl.";
-
-  document.querySelector("#about p:last-child").textContent =
-    english
-      ? "Our goal is to help you discover practical products for modern homes."
-      : "Naším cílem je pomáhat vám objevovat praktické produkty pro moderní domácnost.";
-
-  document.querySelectorAll(".category-card h3").forEach((heading, index) => {
-    heading.textContent = english
-      ? ["Kitchen appliances", "Cleaning appliances", "Home comfort", "All products"][index]
-      : ["Kuchyňské spotřebiče", "Úklidové spotřebiče", "Domácí pohodlí", "Všechny produkty"][index];
-  });
-
-  document.querySelector(".cart-header h2").textContent =
-    english ? "Your cart" : "Váš košík";
+  document.querySelector(".cart-title").textContent =
+    translations[currentLanguage].cart;
 
   document.getElementById("checkoutButton").textContent =
-    english ? "Continue to checkout" : "Pokračovat k objednávce";
+    translations[currentLanguage].checkout;
 
   renderProducts();
   updateCart();
-});
+}
 
-document.getElementById("checkoutButton").addEventListener("click", () => {
-  alert(
-    english
-      ? "Checkout is not available yet. This is a demo store."
-      : "Objednávky zatím nejsou dostupné. Toto je demo obchod."
-  );
-});
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();
+  updateCart();
 
-renderProducts();
-updateCart();
+  document.getElementById("searchInput")
+    .addEventListener("input", renderProducts);
+
+  document.getElementById("searchButton")
+    .addEventListener("click", renderProducts);
+
+  document.getElementById("sortProducts")
+    .addEventListener("change", renderProducts);
+
+  document.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      currentCategory = button.dataset.category;
+      renderProducts();
+    });
+  });
+
+  document.getElementById("cartButton")
+    .addEventListener("click", openCart);
+
+  document.getElementById("closeCart")
+    .addEventListener("click", closeCart);
+
+  document.getElementById("cartOverlay")
+    .addEventListener("click", closeCart);
+
+  document.getElementById("languageToggle")
+    .addEventListener("click", changeLanguage);
+
+  document.getElementById("checkoutButton")
+    .addEventListener("click", () => {
+      alert(translations[currentLanguage].demo);
+    });
+});
 
