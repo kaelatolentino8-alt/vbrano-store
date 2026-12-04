@@ -7,3 +7,4 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+console.log("vbráno Supabase connection:", supabaseClient);
