@@ -91,9 +91,13 @@
         <label>Description</label>
         <textarea id="description" rows="3"></textarea>
 
-        <label>Product image URL</label>
-        <input id="image" type="url">
-
+        <label>Upload product image</label>
+<input
+  id="image"
+  type="file"
+  accept="image/*"
+  required
+>
         <label>AliExpress product URL</label>
         <input id="supplierUrl" type="url" required>
 
