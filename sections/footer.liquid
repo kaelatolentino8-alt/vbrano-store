@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="page-width footer-inner">
+    <div><a class="brand footer-brand" href="{{ routes.root_url }}">{{ shop.name | escape }}<span>.</span></a><p>Praktické produkty pro každý den.</p></div>
+    <div><h3>Informace</h3>{% for link in linklists.footer.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div>
+    <div><h3>Kontakt</h3><p>{{ shop.email }}</p></div>
+  </div>
+  <div class="copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. Všechna práva vyhrazena.</div>
+</footer>
+{% schema %}
+{"name":"Footer","settings":[]}
+{% endschema %}
