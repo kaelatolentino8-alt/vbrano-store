@@ -16,15 +16,17 @@
       color: #182338;
     }
 
-    header {
-      background: white;
-      padding: 18px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e8eaf0;
-    }
+    <header>
+  <a href="index.html" class="logo">vbráno<span>.</span></a>
 
+  <div class="header-actions">
+    <a href="index.html" class="back-link">← Zpět do obchodu</a>
+
+    <button class="header-cart" id="headerCart" type="button">
+      🛒 Košík <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
     .logo {
       font-size: 27px;
       font-weight: 800;
