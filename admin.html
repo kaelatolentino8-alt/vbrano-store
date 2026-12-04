@@ -4,163 +4,341 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vbráno. | Product Manager</title>
+  <title>vbráno. Product Manager</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      padding: 30px 16px;
+      background: #f7f4ef;
+      color: #292929;
       font-family: Arial, sans-serif;
-      background: #f7f5f1;
-      color: #292724;
     }
-    header {
-      background: white;
-      padding: 20px 6%;
-      border-bottom: 1px solid #e8e4de;
-    }
-    header h2 { margin: 0; color: #bd684f; }
-    main {
+    .container {
       max-width: 850px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: auto;
     }
     .panel {
       background: white;
-      padding: 28px;
+      padding: 25px;
       border-radius: 12px;
-      margin-bottom: 22px;
-      border: 1px solid #e8e4de;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 15px #0000000c;
     }
-    h1 { margin-top: 0; }
-    label {
-      display: block;
-      margin: 18px 0 7px;
-      font-weight: bold;
-    }
-    input {
+    h1 { color: #b65f43; }
+    h2 { font-size: 20px; }
+    input, select, textarea {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #ddd6cf;
-      border-radius: 7px;
+      padding: 12px;
+      margin: 7px 0 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
       font-size: 15px;
     }
     button {
-      background: #bd684f;
+      background: #b65f43;
       color: white;
       border: 0;
-      border-radius: 7px;
-      padding: 13px 20px;
+      padding: 12px 18px;
+      border-radius: 6px;
       cursor: pointer;
-      margin-top: 18px;
-      font-size: 15px;
+      margin: 5px 5px 5px 0;
     }
-    button:hover { background: #a9553e; }
-    .price-result {
-      background: #f7f5f1;
-      padding: 20px;
+    button:hover { background: #91472f; }
+    .secondary { background: #555; }
+    .product {
+      border: 1px solid #eee;
+      padding: 15px;
       border-radius: 8px;
-      margin-top: 20px;
+      margin: 12px 0;
     }
-    .selling-price {
-      font-size: 30px;
-      font-weight: bold;
-      color: #bd684f;
-    }
-    .note {
-      color: #777;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    .price { color: #b65f43; font-weight: bold; }
+    .muted { color: #777; font-size: 13px; }
+    .hidden { display: none; }
+    #message { margin: 12px 0; }
   </style>
 </head>
 <body>
+<div class="container">
+  <h1>vbráno. Product Manager</h1>
+  <p>Private administration and product publishing</p>
 
-<header>
-  <h2>vbráno. <small>Product Manager</small></h2>
-</header>
+  <section class="panel" id="loginPanel">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" required>
+      <label>Password</label>
+      <input id="password" type="password" required>
+      <button type="submit">Log in</button>
+    </form>
+  </section>
 
-<main>
-  <section class="panel">
-    <h1>Import a product</h1>
-    <p>Enter an AliExpress product link to start adding a product.</p>
+  <section id="manager" class="hidden">
+    <div class="panel">
+      <h2>Add a product</h2>
+      <form id="productForm">
+        <label>Product name</label>
+        <input id="name" required>
 
-    <label for="productUrl">AliExpress product URL</label>
-    <input id="productUrl" type="url"
-      placeholder="Paste your AliExpress link here">
+        <label>Category</label>
+        <select id="category">
+          <option value="Kitchen">Kitchen</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Comfort">Comfort</option>
+        </select>
 
-    <label for="productName">Product name</label>
-    <input id="productName" type="text"
-      placeholder="Enter product name">
+        <label>Description</label>
+        <textarea id="description" rows="3"></textarea>
 
-    <label for="supplierPrice">Supplier price (CZK)</label>
-    <input id="supplierPrice" type="number"
-      min="0" step="0.01" placeholder="Enter supplier price">
+        <label>Product image URL</label>
+        <input id="image" type="url">
 
-    <button onclick="calculatePrice()">Calculate selling price</button>
+        <label>AliExpress product URL</label>
+        <input id="supplierUrl" type="url" required>
 
-    <div class="price-result" id="result" hidden>
-      <p>Supplier price: <strong id="cost"></strong></p>
-      <p>Markup: 15%</p>
-      <p>Customer selling price:</p>
-      <div class="selling-price" id="sellingPrice"></div>
-      <button onclick="saveProduct()">Save product for review</button>
+        <label>Supplier price (CZK)</label>
+        <input id="supplierPrice" type="number" min="0" step="0.01" required>
+
+        <label>Shipping cost (CZK)</label>
+        <input id="shippingCost" type="number" min="0" step="0.01" value="0" required>
+
+        <div class="product">
+          <p>Automatic pricing calculation</p>
+          <p>Markup: 15% of landed cost</p>
+          <h2 id="calculatedPrice" class="price">0 Kč</h2>
+        </div>
+
+        <button type="submit">Save product for review</button>
+      </form>
     </div>
+
+    <div class="panel">
+      <h2>Product inventory</h2>
+      <div id="productList">Loading products...</div>
+    </div>
+
+    <button class="secondary" id="logoutButton">Log out</button>
   </section>
 
-  <section class="panel">
-    <h2>Product publishing</h2>
-    <p id="status">No product selected yet.</p>
-    <p class="note">
-      Products must be checked and approved before being published.
-      This first version is a demonstration and does not yet connect
-      to AliExpress or publish products to the live store.
-    </p>
-  </section>
-</main>
+  <p id="message"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
 <script>
-  let calculatedProduct = null;
+const message = document.getElementById("message");
+const loginPanel = document.getElementById("loginPanel");
+const manager = document.getElementById("manager");
 
-  function calculatePrice() {
-    const name = document.getElementById("productName").value.trim();
-    const url = document.getElementById("productUrl").value.trim();
-    const price = Number(document.getElementById("supplierPrice").value);
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "#b00020" : "#287a42";
+}
 
-    if (!name || !url || !url.includes("aliexpress.com") ||
-        !Number.isFinite(price) || price <= 0) {
-      alert("Please enter a valid AliExpress link, product name and price.");
-      return;
-    }
+function money(value) {
+  return Number(value).toLocaleString("cs-CZ") + " Kč";
+}
 
-    const sellingPrice = Math.ceil(price * 1.15);
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-    calculatedProduct = {
-      name,
-      url,
-      supplierPrice: price,
-      sellingPrice
-    };
+function calculatePrice() {
+  const supplier = Number(document.getElementById("supplierPrice").value) || 0;
+  const shipping = Number(document.getElementById("shippingCost").value) || 0;
+  const selling = Math.ceil((supplier + shipping) * 1.15);
 
-    document.getElementById("cost").textContent =
-      price.toFixed(2) + " Kč";
+  document.getElementById("calculatedPrice").textContent = money(selling);
+}
 
-    document.getElementById("sellingPrice").textContent =
-      sellingPrice.toLocaleString("cs-CZ") + " Kč";
+document.getElementById("supplierPrice").addEventListener("input", calculatePrice);
+document.getElementById("shippingCost").addEventListener("input", calculatePrice);
 
-    document.getElementById("result").hidden = false;
+async function setSession(session) {
+  loginPanel.classList.toggle("hidden", !!session);
+  manager.classList.toggle("hidden", !session);
+
+  if (session) {
+    await loadProducts();
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  showMessage("Logging in...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+
+  if (error) {
+    showMessage(error.message, true);
+    return;
   }
 
-  function saveProduct() {
-    if (!calculatedProduct) return;
+  await setSession(data.session);
+  showMessage("Welcome to vbráno. Product Manager!");
+});
 
-    document.getElementById("status").textContent =
-      calculatedProduct.name + " — saved for review at " +
-      calculatedProduct.sellingPrice.toLocaleString("cs-CZ") + " Kč.";
-
-    alert("Product calculation saved for this session. It is not published.");
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    showMessage(error.message, true);
+    return;
   }
+  await setSession(null);
+  showMessage("You have logged out.");
+});
+
+document.getElementById("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  showMessage("Saving product...");
+
+  const product = {
+    name: document.getElementById("name").value.trim(),
+    category: document.getElementById("category").value,
+    description: document.getElementById("description").value.trim(),
+    image_url: document.getElementById("image").value.trim() || null,
+    supplier_url: document.getElementById("supplierUrl").value.trim(),
+    supplier_price: Number(document.getElementById("supplierPrice").value),
+    shipping_cost: Number(document.getElementById("shippingCost").value),
+    status: "pending"
+  };
+
+  if (
+    !product.name ||
+    !product.supplier_url ||
+    !Number.isFinite(product.supplier_price) ||
+    !Number.isFinite(product.shipping_cost) ||
+    product.supplier_price < 0 ||
+    product.shipping_cost < 0
+  ) {
+    showMessage("Please check the product details and prices.", true);
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert(product);
+
+  if (error) {
+    showMessage(error.message, true);
+    return;
+  }
+
+  document.getElementById("productForm").reset();
+  document.getElementById("shippingCost").value = 0;
+  calculatePrice();
+
+  showMessage("Product saved for review!");
+  await loadProducts();
+});
+
+async function loadProducts() {
+  const list = document.getElementById("productList");
+  list.textContent = "Loading products...";
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  if (!data.length) {
+    list.textContent = "No products added yet.";
+    return;
+  }
+
+  list.innerHTML = data.map(product => `
+    <div class="product">
+      <h3>${escapeHTML(product.name)}</h3>
+      <p>Category: ${escapeHTML(product.category)}</p>
+      <p>Supplier cost: ${money(product.supplier_price)}</p>
+      <p>Shipping: ${money(product.shipping_cost)}</p>
+      <p class="price">Selling price: ${money(product.selling_price)}</p>
+      <p>Status: <strong>${escapeHTML(product.status)}</strong></p>
+      ${product.status === "pending"
+        ? `<button onclick="publishProduct('${product.id}')">Approve and publish</button>`
+        : ""}
+    </div>
+  `).join("");
+}
+
+async function publishProduct(id) {
+  showMessage("Publishing product...");
+
+  const { data: product, error: fetchError } = await supabaseClient
+    .from("products")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (fetchError) {
+    showMessage(fetchError.message, true);
+    return;
+  }
+
+  const { error: publishError } = await supabaseClient
+    .from("store_products")
+    .upsert({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      image_url: product.image_url,
+      category: product.category,
+      selling_price: product.selling_price
+    }, { onConflict: "id" });
+
+  if (publishError) {
+    showMessage(publishError.message, true);
+    return;
+  }
+
+  const { error: updateError } = await supabaseClient
+    .from("products")
+    .update({ status: "approved" })
+    .eq("id", id);
+
+  if (updateError) {
+    showMessage("Published, but status update failed: " + updateError.message, true);
+    return;
+  }
+
+  showMessage("Product published successfully!");
+  await loadProducts();
+}
+
+async function initialize() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    showMessage(error.message, true);
+    return;
+  }
+
+  await setSession(data.session);
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    setSession(session);
+  });
+}
+
+initialize();
 </script>
-
 </body>
 </html>
+
 
