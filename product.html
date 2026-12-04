@@ -240,29 +240,7 @@
 
     .error-message {
       color: #b42318;
-    }
-
-    /* Floating cart */
-
-    .floating-cart {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 50;
-      padding: 14px 20px;
-      border: 0;
-      border-radius: 50px;
-      background: var(--navy);
-      color: white;
-      font-weight: 800;
-      box-shadow: 0 7px 22px rgba(0,0,0,.2);
-    }
-
-    .floating-cart .cart-count {
-      background: var(--yellow);
-    }
-
-    .cart-bounce {
+    }.cart-bounce {
       animation: cartBounce .4s ease;
     }
 
@@ -430,9 +408,7 @@
       .header-actions { gap: 8px; }
       .back-link { font-size: 12px; }
       .cart-button { padding: 9px; font-size: 12px; }
-      .logo { font-size: 23px; }
-      .floating-cart { right: 14px; bottom: 14px; }
-    }
+      .logo { font-size: 23px; }}
   </style>
 </head>
 
@@ -461,10 +437,6 @@
   </div>
 </main>
 
-<button class="floating-cart" id="floatingCart" type="button">
-  🛒 Košík
-  <span class="cart-count" id="floatingCartCount">0</span>
-</button>
 
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite">
   Přidáno do košíku ✓
@@ -550,7 +522,6 @@
     );
 
     $("cartCount").textContent = count;
-    $("floatingCartCount").textContent = count;
   }
 
   function showToast(message) {
@@ -568,7 +539,7 @@
 
   function flyToCart() {
     const image = $("mainProductImage");
-    const cartButton = $("floatingCart");
+    const cartButton = $("headerCart");
 
     if (!image || !cartButton) return;
 
@@ -617,11 +588,9 @@
 
     setTimeout(() => flyingImage.remove(), 850);
 
-    [cartButton, $("headerCart")].forEach(button => {
-      button.classList.remove("cart-bounce");
-      void button.offsetWidth;
-      button.classList.add("cart-bounce");
-    });
+    cartButton.classList.remove("cart-bounce");
+    void cartButton.offsetWidth;
+    cartButton.classList.add("cart-bounce");
   }
 
   async function showCart() {
