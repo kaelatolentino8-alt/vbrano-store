@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vbráno. | Product Manager</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5f1;
+      color: #292724;
+    }
+    header {
+      background: white;
+      padding: 20px 6%;
+      border-bottom: 1px solid #e8e4de;
+    }
+    header h2 { margin: 0; color: #bd684f; }
+    main {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border: 1px solid #e8e4de;
+    }
+    h1 { margin-top: 0; }
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd6cf;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    button {
+      background: #bd684f;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px 20px;
+      cursor: pointer;
+      margin-top: 18px;
+      font-size: 15px;
+    }
+    button:hover { background: #a9553e; }
+    .price-result {
+      background: #f7f5f1;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .selling-price {
+      font-size: 30px;
+      font-weight: bold;
+      color: #bd684f;
+    }
+    .note {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>vbráno. <small>Product Manager</small></h2>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Import a product</h1>
+    <p>Enter an AliExpress product link to start adding a product.</p>
+
+    <label for="productUrl">AliExpress product URL</label>
+    <input id="productUrl" type="url"
+      placeholder="Paste your AliExpress link here">
+
+    <label for="productName">Product name</label>
+    <input id="productName" type="text"
+      placeholder="Enter product name">
+
+    <label for="supplierPrice">Supplier price (CZK)</label>
+    <input id="supplierPrice" type="number"
+      min="0" step="0.01" placeholder="Enter supplier price">
+
+    <button onclick="calculatePrice()">Calculate selling price</button>
+
+    <div class="price-result" id="result" hidden>
+      <p>Supplier price: <strong id="cost"></strong></p>
+      <p>Markup: 15%</p>
+      <p>Customer selling price:</p>
+      <div class="selling-price" id="sellingPrice"></div>
+      <button onclick="saveProduct()">Save product for review</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Product publishing</h2>
+    <p id="status">No product selected yet.</p>
+    <p class="note">
+      Products must be checked and approved before being published.
+      This first version is a demonstration and does not yet connect
+      to AliExpress or publish products to the live store.
+    </p>
+  </section>
+</main>
+
+<script>
+  let calculatedProduct = null;
+
+  function calculatePrice() {
+    const name = document.getElementById("productName").value.trim();
+    const url = document.getElementById("productUrl").value.trim();
+    const price = Number(document.getElementById("supplierPrice").value);
+
+    if (!name || !url || !url.includes("aliexpress.com") ||
+        !Number.isFinite(price) || price <= 0) {
+      alert("Please enter a valid AliExpress link, product name and price.");
+      return;
+    }
+
+    const sellingPrice = Math.ceil(price * 1.15);
+
+    calculatedProduct = {
+      name,
+      url,
+      supplierPrice: price,
+      sellingPrice
+    };
+
+    document.getElementById("cost").textContent =
+      price.toFixed(2) + " Kč";
+
+    document.getElementById("sellingPrice").textContent =
+      sellingPrice.toLocaleString("cs-CZ") + " Kč";
+
+    document.getElementById("result").hidden = false;
+  }
+
+  function saveProduct() {
+    if (!calculatedProduct) return;
+
+    document.getElementById("status").textContent =
+      calculatedProduct.name + " — saved for review at " +
+      calculatedProduct.sellingPrice.toLocaleString("cs-CZ") + " Kč.";
+
+    alert("Product calculation saved for this session. It is not published.");
+  }
+</script>
+
+</body>
+</html>
+
