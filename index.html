@@ -350,7 +350,7 @@ let query = "";
 let PRODUCTS = [];
 let loading = true;
 let loadError = false;
-const cart = {};
+const cart = JSON.parse(localStorage.getItem("vbrano_cart") || "{}");
 
 const $ = id => document.getElementById(id);
 const money = n =>
@@ -600,6 +600,9 @@ function renderCart() {
 
 function change(id, step) {
   cart[id] = Math.max(0, (cart[id] || 0) + step);
+
+  localStorage.setItem("vbrano_cart", JSON.stringify(cart));
+
   renderCart();
 }
 
