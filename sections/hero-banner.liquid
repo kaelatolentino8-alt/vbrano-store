@@ -1,0 +1,12 @@
+<section class="hero page-width">
+  <div class="hero-copy">
+    {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="hero-text">{{ section.settings.text | escape }}</p>
+    {% if section.settings.button_label != blank %}<a class="button button-light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>{% endif %}
+  </div>
+  {% if section.settings.image != blank %}<div class="hero-image">{{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', alt: section.settings.heading }}</div>{% endif %}
+</section>
+{% schema %}
+{"name":"Hero banner","settings":[{"type":"text","id":"eyebrow","label":"Small heading","default":"VÍTEJTE VE VBRÁNO."},{"type":"text","id":"heading","label":"Heading","default":"Praktické věci pro pohodlnější domov."},{"type":"textarea","id":"text","label":"Text","default":"Objevte produkty, které vám zpříjemní každý den."},{"type":"text","id":"button_label","label":"Button label","default":"Prohlédnout produkty"},{"type":"url","id":"button_link","label":"Button link"},{"type":"image_picker","id":"image","label":"Image"}],"presets":[{"name":"Hero banner"}]}
+{% endschema %}
