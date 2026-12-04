@@ -14,10 +14,7 @@
       color: #292929;
       font-family: Arial, sans-serif;
     }
-    .container {
-      max-width: 850px;
-      margin: auto;
-    }
+    .container { max-width: 850px; margin: auto; }
     .panel {
       background: white;
       padding: 25px;
@@ -45,6 +42,7 @@
       margin: 5px 5px 5px 0;
     }
     button:hover { background: #91472f; }
+    button:disabled { opacity: .6; cursor: wait; }
     .secondary { background: #555; }
     .product {
       border: 1px solid #eee;
@@ -53,9 +51,8 @@
       margin: 12px 0;
     }
     .price { color: #b65f43; font-weight: bold; }
-    .muted { color: #777; font-size: 13px; }
     .hidden { display: none; }
-    #message { margin: 12px 0; }
+    #message { margin: 12px 0; white-space: pre-wrap; }
   </style>
 </head>
 <body>
@@ -67,10 +64,10 @@
     <h2>Admin Login</h2>
     <form id="loginForm">
       <label>Email</label>
-      <input id="email" type="email" required>
+      <input id="email" type="email" autocomplete="username" required>
       <label>Password</label>
-      <input id="password" type="password" required>
-      <button type="submit">Log in</button>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginButton" type="submit">Log in</button>
     </form>
   </section>
 
@@ -91,13 +88,9 @@
         <label>Description</label>
         <textarea id="description" rows="3"></textarea>
 
-        <label>Upload product image</label>
-<input
-  id="image"
-  type="file"
-  accept="image/*"
-  required
->
+        <label>Upload product image (max 5 MB)</label>
+        <input id="image" type="file" accept="image/*" required>
+
         <label>AliExpress product URL</label>
         <input id="supplierUrl" type="url" required>
 
@@ -113,7 +106,7 @@
           <h2 id="calculatedPrice" class="price">0 Kč</h2>
         </div>
 
-        <button type="submit">Save product for review</button>
+        <button id="saveButton" type="submit">Save product for review</button>
       </form>
     </div>
 
@@ -135,6 +128,10 @@
 const message = document.getElementById("message");
 const loginPanel = document.getElementById("loginPanel");
 const manager = document.getElementById("manager");
+const loginButton = document.getElementById("loginButton");
+const saveButton = document.getElementById("saveButton");
+
+let currentSession = null;
 
 function showMessage(text, error = false) {
   message.textContent = text;
@@ -158,15 +155,15 @@ function escapeHTML(value) {
 function calculatePrice() {
   const supplier = Number(document.getElementById("supplierPrice").value) || 0;
   const shipping = Number(document.getElementById("shippingCost").value) || 0;
-  const selling = Math.ceil((supplier + shipping) * 1.15);
-
-  document.getElementById("calculatedPrice").textContent = money(selling);
+  document.getElementById("calculatedPrice").textContent =
+    money(Math.ceil((supplier + shipping) * 1.15));
 }
 
 document.getElementById("supplierPrice").addEventListener("input", calculatePrice);
 document.getElementById("shippingCost").addEventListener("input", calculatePrice);
 
 async function setSession(session) {
+  currentSession = session;
   loginPanel.classList.toggle("hidden", !!session);
   manager.classList.toggle("hidden", !session);
 
@@ -177,114 +174,124 @@ async function setSession(session) {
 
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
+
+  loginButton.disabled = true;
   showMessage("Logging in...");
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value
-  });
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
 
-  if (error) {
-    showMessage(error.message, true);
-    return;
+    if (error) throw error;
+
+    await setSession(data.session);
+    showMessage("Welcome to vbráno. Product Manager!");
+  } catch (error) {
+    showMessage(error.message || "Login failed.", true);
+  } finally {
+    loginButton.disabled = false;
   }
-
-  await setSession(data.session);
-  showMessage("Welcome to vbráno. Product Manager!");
 });
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
+
   if (error) {
     showMessage(error.message, true);
     return;
   }
+
   await setSession(null);
   showMessage("You have logged out.");
 });
 
 document.getElementById("productForm").addEventListener("submit", async event => {
   event.preventDefault();
-  showMessage("Saving product...");
 
-  const imageFile = document.getElementById("image").files[0];
-
-  const product = {
-    name: document.getElementById("name").value.trim(),
-    category: document.getElementById("category").value,
-    description: document.getElementById("description").value.trim(),
-    image_url: null,
-    supplier_url: document.getElementById("supplierUrl").value.trim(),
-    supplier_price: Number(document.getElementById("supplierPrice").value),
-    shipping_cost: Number(document.getElementById("shippingCost").value),
-    status: "pending"
-  };
-
-  if (
-    !product.name ||
-    !product.supplier_url ||
-    !Number.isFinite(product.supplier_price) ||
-    !Number.isFinite(product.shipping_cost) ||
-    product.supplier_price < 0 ||
-    product.shipping_cost < 0
-  ) {
-    showMessage("Please check the product details and prices.", true);
+  if (!currentSession) {
+    showMessage("Please log in first.", true);
     return;
   }
 
-  if (!imageFile) {
-    showMessage("Please choose a product image.", true);
-    return;
+  saveButton.disabled = true;
+
+  let uploadedFileName = null;
+
+  try {
+    const imageFile = document.getElementById("image").files[0];
+
+    const product = {
+      name: document.getElementById("name").value.trim(),
+      category: document.getElementById("category").value,
+      description: document.getElementById("description").value.trim(),
+      image_url: null,
+      supplier_url: document.getElementById("supplierUrl").value.trim(),
+      supplier_price: Number(document.getElementById("supplierPrice").value),
+      shipping_cost: Number(document.getElementById("shippingCost").value),
+      status: "pending"
+    };
+
+    if (
+      !product.name ||
+      !product.supplier_url ||
+      !Number.isFinite(product.supplier_price) ||
+      !Number.isFinite(product.shipping_cost) ||
+      product.supplier_price < 0 ||
+      product.shipping_cost < 0
+    ) {
+      throw new Error("Please check the product details and prices.");
+    }
+
+    if (!imageFile) {
+      throw new Error("Please choose a product image.");
+    }
+
+    if (!imageFile.type.startsWith("image/") || imageFile.size > 5 * 1024 * 1024) {
+      throw new Error("Choose an image under 5 MB.");
+    }
+
+    const extension = imageFile.name.split(".").pop().toLowerCase();
+    uploadedFileName = crypto.randomUUID() + "." + extension;
+
+    showMessage("Uploading product image...");
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("product-images")
+      .upload(uploadedFileName, imageFile);
+
+    if (uploadError) throw uploadError;
+
+    const { data: imageData } = supabaseClient
+      .storage
+      .from("product-images")
+      .getPublicUrl(uploadedFileName);
+
+    product.image_url = imageData.publicUrl;
+
+    showMessage("Saving product details...");
+
+    const { error: insertError } = await supabaseClient
+      .from("products")
+      .insert(product);
+
+    if (insertError) throw insertError;
+
+    document.getElementById("productForm").reset();
+    document.getElementById("shippingCost").value = 0;
+    calculatePrice();
+
+    showMessage("Product saved for review!");
+    await loadProducts();
+
+  } catch (error) {
+    showMessage(error.message || "Could not save product.", true);
+  } finally {
+    saveButton.disabled = false;
   }
-
-  if (!imageFile.type.startsWith("image/") || imageFile.size > 5 * 1024 * 1024) {
-    showMessage("Choose an image under 5 MB.", true);
-    return;
-  }
-
-  const fileExtension = imageFile.name.split(".").pop().toLowerCase();
-  const fileName = `${crypto.randomUUID()}.${fileExtension}`;
-
-  showMessage("Uploading product image...");
-
-  const { error: uploadError } = await supabaseClient
-    .storage
-    .from("product-images")
-    .upload(fileName, imageFile);
-
-  if (uploadError) {
-    showMessage(uploadError.message, true);
-    return;
-  }
-
-  const { data: imageData } = supabaseClient
-    .storage
-    .from("product-images")
-    .getPublicUrl(fileName);
-
-  product.image_url = imageData.publicUrl;
-
-  showMessage("Saving product details...");
-
-  const { error } = await supabaseClient
-    .from("products")
-    .insert(product);
-
-  if (error) {
-    showMessage(error.message, true);
-    return;
-  }
-
-  document.getElementById("productForm").reset();
-  document.getElementById("shippingCost").value = 0;
-  calculatePrice();
-
-  showMessage("Product saved for review!");
-  await loadProducts();
 });
-
-
-
 
 async function loadProducts() {
   const list = document.getElementById("productList");
@@ -300,7 +307,7 @@ async function loadProducts() {
     return;
   }
 
-  if (!data.length) {
+  if (!data || data.length === 0) {
     list.textContent = "No products added yet.";
     return;
   }
@@ -314,7 +321,7 @@ async function loadProducts() {
       <p class="price">Selling price: ${money(product.selling_price)}</p>
       <p>Status: <strong>${escapeHTML(product.status)}</strong></p>
       ${product.status === "pending"
-        ? `<button onclick="publishProduct('${product.id}')">Approve and publish</button>`
+        ? `<button type="button" onclick="publishProduct('${product.id}')">Approve and publish</button>`
         : ""}
     </div>
   `).join("");
@@ -365,18 +372,19 @@ async function publishProduct(id) {
 }
 
 async function initialize() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
 
-  if (error) {
-    showMessage(error.message, true);
-    return;
+    if (error) throw error;
+
+    await setSession(data.session);
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+  } catch (error) {
+    showMessage(error.message || "Could not initialize admin page.", true);
   }
-
-  await setSession(data.session);
-
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    setSession(session);
-  });
 }
 
 initialize();
