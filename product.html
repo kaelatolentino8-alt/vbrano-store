@@ -16,17 +16,19 @@
       color: #182338;
     }
 
-    <header>
-  <a href="index.html" class="logo">vbráno<span>.</span></a>
+    header {
+      background: white;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid #e8eaf0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-  <div class="header-actions">
-    <a href="index.html" class="back-link">← Zpět do obchodu</a>
-
-    <button class="header-cart" id="headerCart" type="button">
-      🛒 Košík <span id="cartCount">0</span>
-    </button>
-  </div>
-</header>
     .logo {
       font-size: 27px;
       font-weight: 800;
@@ -36,10 +38,39 @@
 
     .logo span { color: #e4572e; }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
     .back-link {
       color: #182338;
       text-decoration: none;
       font-weight: 600;
+    }
+
+    .header-cart {
+      background: #e4572e;
+      color: white;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .header-cart:hover { background: #bf3f1b; }
+
+    #cartCount {
+      display: inline-block;
+      background: #ffc247;
+      color: #182338;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 5px;
+      min-width: 22px;
+      text-align: center;
     }
 
     main {
@@ -130,7 +161,7 @@
     .product-info {
       padding: 15px 0;
       position: sticky;
-      top: 20px;
+      top: 100px;
     }
 
     .category {
@@ -258,6 +289,84 @@
       z-index: 1001;
     }
 
+    /* Flying product animation */
+
+    .fly-image {
+      position: fixed;
+      z-index: 2000;
+      object-fit: contain;
+      pointer-events: none;
+      border-radius: 10px;
+      transition:
+        left 0.7s cubic-bezier(.2,.8,.3,1),
+        top 0.7s cubic-bezier(.2,.8,.3,1),
+        width 0.7s ease,
+        height 0.7s ease,
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .cart-bounce {
+      animation: cartBounce 0.4s ease;
+    }
+
+    @keyframes cartBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .cart-dialog {
+      width: min(420px, 95%);
+      max-height: 85vh;
+      overflow-y: auto;
+      margin: auto;
+      border: 0;
+      border-radius: 14px;
+      padding: 24px;
+      color: #182338;
+    }
+
+    .cart-dialog::backdrop {
+      background: rgba(0,0,0,.5);
+    }
+
+    .cart-dialog h2 {
+      margin: 0 0 18px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .cart-item-name { flex: 1; }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    .cart-close {
+      background: none;
+      color: #e4572e;
+      margin-top: 14px;
+      padding: 8px;
+      font-weight: 700;
+    }
+
+    .cart-empty {
+      color: #777;
+      padding: 15px 0;
+    }
+
     @media (max-width: 750px) {
       main { margin: 25px auto; }
 
@@ -278,89 +387,21 @@
 
       .product-price { font-size: 27px; }
 
-      header { padding: 16px 20px; }
+      header { padding: 14px 16px; }
     }
-    .header-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
 
-.header-cart {
-  background: #e4572e;
-  color: white;
-  padding: 11px 16px;
-  border-radius: 8px;
-  font-weight: 700;
-}
+    @media (max-width: 550px) {
+      .header-actions { gap: 8px; }
 
-#cartCount {
-  background: #ffc247;
-  color: #182338;
-  padding: 2px 7px;
-  border-radius: 20px;
-  margin-left: 5px;
-}
+      .back-link { font-size: 12px; }
 
-.fly-image {
-  position: fixed;
-  z-index: 2000;
-  object-fit: contain;
-  pointer-events: none;
-  transition: all 0.7s cubic-bezier(.2,.8,.3,1);
-  border-radius: 10px;
-}
+      .header-cart {
+        padding: 9px;
+        font-size: 12px;
+      }
 
-.cart-dialog {
-  width: min(420px, 95%);
-  margin: auto;
-  border: 0;
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.cart-dialog::backdrop {
-  background: rgba(0,0,0,.5);
-}
-
-.cart-dialog h2 {
-  margin-bottom: 18px;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
-}
-
-.cart-total {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 800;
-  margin: 20px 0;
-}
-
-.cart-dialog button {
-  cursor: pointer;
-}
-
-@media(max-width: 550px) {
-  .header-actions {
-    gap: 8px;
-  }
-
-  .back-link {
-    font-size: 12px;
-  }
-
-  .header-cart {
-    padding: 9px;
-    font-size: 12px;
-  }
-}
+      .logo { font-size: 23px; }
+    }
   </style>
 </head>
 
@@ -368,7 +409,14 @@
 
 <header>
   <a href="index.html" class="logo">vbráno<span>.</span></a>
-  <a href="index.html" class="back-link">← Zpět do obchodu</a>
+
+  <div class="header-actions">
+    <a href="index.html" class="back-link">← Zpět do obchodu</a>
+
+    <button class="header-cart" id="headerCart" type="button">
+      🛒 Košík <span id="cartCount">0</span>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -381,9 +429,36 @@
   </div>
 </main>
 
+<!-- Mini cart -->
+<dialog class="cart-dialog" id="cartDialog">
+  <h2>🛒 Váš košík</h2>
+
+  <div id="cartItems">
+    Načítání košíku...
+  </div>
+
+  <div class="cart-total">
+    <span>Celkem</span>
+    <span id="cartTotal">0 Kč</span>
+  </div>
+
+  <button class="buy-button" type="button"
+    onclick="window.location.href='index.html'">
+    Pokračovat do obchodu
+  </button>
+
+  <button class="cart-close" type="button"
+    onclick="document.getElementById('cartDialog').close()">
+    Zavřít
+  </button>
+</dialog>
+
+<!-- Image zoom -->
 <div class="zoom-overlay" id="zoomOverlay">
-  <button class="zoom-close" id="zoomClose" aria-label="Zavřít">&times;</button>
-  <img class="zoom-image" id="zoomImage" alt="Zvětšený obrázek produktu">
+  <button class="zoom-close" id="zoomClose"
+    aria-label="Zavřít">&times;</button>
+  <img class="zoom-image" id="zoomImage"
+    alt="Zvětšený obrázek produktu">
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -391,6 +466,9 @@
 
 <script>
   const content = document.getElementById("productContent");
+
+  let currentProduct = null;
+  let supabase = null;
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -410,6 +488,127 @@
     }).format(Number(value) || 0);
   }
 
+  function getSavedCart() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("vbrano_cart") || "{}"
+      );
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function updateCartCount() {
+    const cart = getSavedCart();
+
+    const count = Object.values(cart).reduce(
+      (sum, quantity) => sum + Math.max(0, Number(quantity) || 0),
+      0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+  }
+
+  async function showCart() {
+    const cart = getSavedCart();
+
+    const ids = Object.keys(cart).filter(
+      id => Number(cart[id]) > 0
+    );
+
+    const itemsContainer = document.getElementById("cartItems");
+
+    if (!ids.length) {
+      itemsContainer.innerHTML =
+        '<p class="cart-empty">Váš košík je prázdný.</p>';
+
+      document.getElementById("cartTotal").textContent = "0 Kč";
+      document.getElementById("cartDialog").showModal();
+      return;
+    }
+
+    if (!supabase) {
+      itemsContainer.textContent =
+        "Košík se nepodařilo načíst.";
+      document.getElementById("cartDialog").showModal();
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from("store_products")
+      .select("id,name,selling_price")
+      .in("id", ids);
+
+    if (error || !data) {
+      console.error("Cart loading error:", error);
+      itemsContainer.textContent =
+        "Košík se nepodařilo načíst.";
+      document.getElementById("cartDialog").showModal();
+      return;
+    }
+
+    let total = 0;
+
+    itemsContainer.innerHTML = data.map(item => {
+      const quantity = Number(cart[item.id]) || 0;
+      const subtotal =
+        quantity * Number(item.selling_price || 0);
+
+      total += subtotal;
+
+      return `
+        <div class="cart-item">
+          <span class="cart-item-name">
+            ${escapeHTML(item.name)} × ${quantity}
+          </span>
+          <strong>${formatPrice(subtotal)}</strong>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("cartTotal").textContent =
+      formatPrice(total);
+
+    document.getElementById("cartDialog").showModal();
+  }
+
+  function flyToCart() {
+    const image = document.getElementById("mainProductImage");
+    const cartButton = document.getElementById("headerCart");
+
+    if (!image || !cartButton) return;
+
+    const start = image.getBoundingClientRect();
+    const end = cartButton.getBoundingClientRect();
+
+    const flying = image.cloneNode();
+    flying.className = "fly-image";
+
+    flying.style.left = start.left + "px";
+    flying.style.top = start.top + "px";
+    flying.style.width = start.width + "px";
+    flying.style.height = start.height + "px";
+
+    document.body.appendChild(flying);
+
+    requestAnimationFrame(() => {
+      flying.style.left = (end.left + end.width / 2) + "px";
+      flying.style.top = (end.top + end.height / 2) + "px";
+      flying.style.width = "25px";
+      flying.style.height = "25px";
+      flying.style.opacity = "0.2";
+      flying.style.transform = "scale(0.2)";
+    });
+
+    setTimeout(() => flying.remove(), 750);
+
+    cartButton.classList.remove("cart-bounce");
+
+    void cartButton.offsetWidth;
+
+    cartButton.classList.add("cart-bounce");
+  }
+
   async function loadProduct() {
     const params = new URLSearchParams(window.location.search);
     const productId = params.get("id");
@@ -424,9 +623,12 @@
       : window.supabaseClient;
 
     if (!client) {
-      content.textContent = "Nepodařilo se připojit k obchodu.";
+      content.textContent =
+        "Nepodařilo se připojit k obchodu.";
       return;
     }
+
+    supabase = client;
 
     try {
       const { data: product, error } = await client
@@ -437,9 +639,12 @@
 
       if (error || !product) {
         console.error("Product loading error:", error);
-        content.textContent = "Produkt se nepodařilo načíst.";
+        content.textContent =
+          "Produkt se nepodařilo načíst.";
         return;
       }
+
+      currentProduct = product;
 
       const image = product.image_url ||
         "https://placehold.co/600x500?text=No+image";
@@ -451,13 +656,22 @@
 
       const descriptionHTML = fullDescription.length > 180
         ? `
-          <p class="description">${escapeHTML(fullDescription.substring(0, 180).trim())}…</p>
+          <p class="description">
+            ${escapeHTML(fullDescription.substring(0, 180).trim())}…
+          </p>
+
           <details class="description-details">
             <summary>Zobrazit více</summary>
-            <p class="description">${escapeHTML(fullDescription)}</p>
+            <p class="description">
+              ${escapeHTML(fullDescription)}
+            </p>
           </details>
         `
-        : `<p class="description">${escapeHTML(fullDescription)}</p>`;
+        : `
+          <p class="description">
+            ${escapeHTML(fullDescription)}
+          </p>
+        `;
 
       content.className = "";
 
@@ -521,6 +735,7 @@
 
         <div class="extra-sections">
           <h2>Fotografie a videa</h2>
+
           <p class="coming-soon">
             Další fotografie a produktová videa budou doplněna.
           </p>
@@ -528,6 +743,7 @@
           <hr class="section-divider">
 
           <h2>Hodnocení zákazníků</h2>
+
           <p class="coming-soon">
             Zákaznické recenze budou brzy k dispozici.
           </p>
@@ -539,27 +755,39 @@
 
       document.getElementById("addToCartButton")
         .addEventListener("click", () => {
-          const quantityInput = document.getElementById("quantity");
+          if (!currentProduct) return;
+
+          const quantityInput =
+            document.getElementById("quantity");
+
           const quantity = Math.min(99, Math.max(1,
             parseInt(quantityInput.value, 10) || 1
           ));
 
           try {
-            const savedCart = JSON.parse(
-              localStorage.getItem("vbrano_cart") || "{}"
-            );
+            const cart = getSavedCart();
 
-            savedCart[product.id] =
-              (Number(savedCart[product.id]) || 0) + quantity;
+            cart[currentProduct.id] =
+              (Number(cart[currentProduct.id]) || 0) + quantity;
 
             localStorage.setItem(
               "vbrano_cart",
-              JSON.stringify(savedCart)
+              JSON.stringify(cart)
             );
 
-            const button = document.getElementById("addToCartButton");
+            flyToCart();
+            updateCartCount();
+
+            const button =
+              document.getElementById("addToCartButton");
+
             button.textContent = "Přidáno do košíku ✓";
             button.disabled = true;
+
+            setTimeout(() => {
+              button.textContent = "Přidat do košíku";
+              button.disabled = false;
+            }, 1400);
 
           } catch (error) {
             console.error("Cart storage error:", error);
@@ -569,12 +797,23 @@
 
     } catch (error) {
       console.error("Unexpected product loading error:", error);
-      content.textContent = "Produkt se nepodařilo načíst.";
+      content.textContent =
+        "Produkt se nepodařilo načíst.";
     }
   }
 
-  const zoomOverlay = document.getElementById("zoomOverlay");
-  const zoomImage = document.getElementById("zoomImage");
+  /* Cart button */
+
+  document.getElementById("headerCart")
+    .addEventListener("click", showCart);
+
+  /* Image zoom */
+
+  const zoomOverlay =
+    document.getElementById("zoomOverlay");
+
+  const zoomImage =
+    document.getElementById("zoomImage");
 
   function openZoom(image) {
     zoomImage.src = image;
@@ -602,10 +841,18 @@
     if (event.key === "Escape") closeZoom();
   });
 
+  /* Keep cart count updated */
+
+  window.addEventListener("storage", event => {
+    if (event.key === "vbrano_cart") {
+      updateCartCount();
+    }
+  });
+
+  updateCartCount();
   loadProduct();
 </script>
 
 </body>
 </html>
-
 
