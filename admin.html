@@ -207,16 +207,83 @@ document.getElementById("productForm").addEventListener("submit", async event =>
   event.preventDefault();
   showMessage("Saving product...");
 
+  const imageFile = document.getElementById("image").files[0];
+
   const product = {
     name: document.getElementById("name").value.trim(),
     category: document.getElementById("category").value,
     description: document.getElementById("description").value.trim(),
-    image_url: document.getElementById("image").value.trim() || null,
+    image_url: null,
     supplier_url: document.getElementById("supplierUrl").value.trim(),
     supplier_price: Number(document.getElementById("supplierPrice").value),
     shipping_cost: Number(document.getElementById("shippingCost").value),
     status: "pending"
   };
+
+  if (
+    !product.name ||
+    !product.supplier_url ||
+    !Number.isFinite(product.supplier_price) ||
+    !Number.isFinite(product.shipping_cost) ||
+    product.supplier_price < 0 ||
+    product.shipping_cost < 0
+  ) {
+    showMessage("Please check the product details and prices.", true);
+    return;
+  }
+
+  if (!imageFile) {
+    showMessage("Please choose a product image.", true);
+    return;
+  }
+
+  if (!imageFile.type.startsWith("image/") || imageFile.size > 5 * 1024 * 1024) {
+    showMessage("Choose an image under 5 MB.", true);
+    return;
+  }
+
+  const fileExtension = imageFile.name.split(".").pop().toLowerCase();
+  const fileName = `${crypto.randomUUID()}.${fileExtension}`;
+
+  showMessage("Uploading product image...");
+
+  const { error: uploadError } = await supabaseClient
+    .storage
+    .from("product-images")
+    .upload(fileName, imageFile);
+
+  if (uploadError) {
+    showMessage(uploadError.message, true);
+    return;
+  }
+
+  const { data: imageData } = supabaseClient
+    .storage
+    .from("product-images")
+    .getPublicUrl(fileName);
+
+  product.image_url = imageData.publicUrl;
+
+  showMessage("Saving product details...");
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert(product);
+
+  if (error) {
+    showMessage(error.message, true);
+    return;
+  }
+
+  document.getElementById("productForm").reset();
+  document.getElementById("shippingCost").value = 0;
+  calculatePrice();
+
+  showMessage("Product saved for review!");
+  await loadProducts();
+});
+
+
 
   if (
     !product.name ||
