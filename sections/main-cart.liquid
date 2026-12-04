@@ -1,0 +1,16 @@
+<section class="page-width section-space cart-page"><h1>Váš košík</h1>
+  {% if cart.item_count == 0 %}<p>Váš košík je zatím prázdný.</p><a class="button button-dark" href="{{ routes.all_products_collection_url }}">Prohlédnout produkty</a>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="cart-row">
+          {% if item.image %}{{ item.image | image_url: width: 180 | image_tag: alt: item.product.title }}{% endif %}
+          <div class="cart-item-info"><a href="{{ item.url }}">{{ item.product.title | escape }}</a><p>{{ item.final_price | money }}</p><label for="updates_{{ item.key }}">Množství</label><input id="updates_{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0"></div>
+          <strong>{{ item.final_line_price | money }}</strong>
+        </div>
+      {% endfor %}
+      <div class="cart-total"><p>Mezisoučet: <strong>{{ cart.total_price | money }}</strong></p><button class="button button-light" type="submit" name="update">Aktualizovat košík</button><button class="button button-dark" type="submit" name="checkout">Pokračovat k pokladně</button></div>
+    </form>
+  {% endif %}
+</section>
+{% schema %}{"name":"Main cart","settings":[]} {% endschema %}
