@@ -101,6 +101,28 @@ section,footer{scroll-margin-top:130px}
 #modal p{margin:10px 0;line-height:1.5}
 #modal .btn:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:800px){.quick,.brands{grid-template-columns:repeat(2,1fr)}.help,.cols{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-left:16px}}
+  .product-detail-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #f8f8fa;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+.product-actions button {
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 13px;
+}
+.product-description {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 12px 0;
+}
 </style>
 </head>
 <body>
@@ -217,107 +239,393 @@ section,footer{scroll-margin-top:130px}
 </dialog>
 
 <script>
-// ===== EDIT YOUR PRODUCTS HERE (sample data) =====
-// To use a photo, add: img:"images/kettle.jpg"
-// Add "old" only for a real previous price.
-const PRODUCTS = [
-  {id:1, cat:"kitchen",  icon:"☕", price:3490, old:3990, en:"Automatic coffee machine", cz:"Automatický kávovar"},
-  {id:2, cat:"kitchen",  icon:"🫖", price:690,            en:"Electric kettle 1.7 l",    cz:"Rychlovarná konvice 1,7 l"},
-  {id:3, cat:"kitchen",  icon:"🍲", price:2290,           en:"Microwave oven 20 l",      cz:"Mikrovlnná trouba 20 l"},
-  {id:4, cat:"laundry",  icon:"🧺", price:8990, old:9990, en:"Washing machine 7 kg",     cz:"Pračka 7 kg"},
-  {id:5, cat:"cooling",  icon:"🧊", price:11490,          en:"Fridge freezer",           cz:"Lednice s mrazákem"},
-  {id:6, cat:"cleaning", icon:"🧹", price:2990,           en:"Cordless vacuum cleaner",  cz:"Tyčový vysavač"},
-  {id:7, cat:"climate",  icon:"🌀", price:890,            en:"Standing fan",             cz:"Stojanový ventilátor"},
-  {id:8, cat:"care",     icon:"💨", price:590,            en:"Hair dryer",               cz:"Fén na vlasy"}
-];
-const CATS = {all:"🛍️",kitchen:"🍳",laundry:"🧺",cooling:"❄️",cleaning:"🧹",climate:"🌀",care:"💇"};
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+  
+
+const CATS = {
+  all: "🛍️",
+  kitchen: "🍳",
+  laundry: "🧺",
+  cooling: "❄️",
+  cleaning: "🧹",
+  climate: "🌀",
+  care: "💇"
+};
 
 const T = {
- en:{all:"All products",about:"About us",search:"Search",ph:"What are you looking for?",cart:"Cart",welcome:"Welcome to vbrano",title:"Choose smartly. Live more comfortably.",sub:"Practical appliances that make everyday life easier.",offer:"View offer →",kitchen:"Kitchen",laundry:"Laundry",cooling:"Cooling",cleaning:"Cleaning",climate:"Climate",care:"Personal care",shop:"Shop now",categories:"Categories",products:"Recommended for you",empty:"No products found.",add:"Add to cart",p1:"Practical product selection",p2:"For every household",p3:"Smart shopping",aboutText:"Home appliances chosen for everyday life.",total:"Total",checkout:"Checkout",soon:"Checkout is not connected yet.",none:"Your cart is empty."},
- cz:{all:"Všechny produkty",about:"O nás",search:"Hledat",ph:"Co právě hledáte?",cart:"Košík",welcome:"Vítejte na vbrano",title:"Vybírejte chytře. Žijte pohodlněji.",sub:"Praktické spotřebiče, které vám usnadní každý den.",offer:"Zobrazit nabídku →",kitchen:"Kuchyně",laundry:"Praní",cooling:"Chlazení",cleaning:"Úklid",climate:"Klima",care:"Osobní péče",shop:"Nakoupit",categories:"Kategorie",products:"Doporučujeme",empty:"Nic jsme nenašli.",add:"Do košíku",p1:"Praktický výběr produktů",p2:"Pro každou domácnost",p3:"Chytré nakupování",aboutText:"Domácí spotřebiče pro každodenní život.",total:"Celkem",checkout:"K pokladně",soon:"Pokladna zatím není napojená.",none:"Košík je prázdný."}
+  en: {
+    all:"All products",about:"About us",search:"Search",
+    ph:"What are you looking for?",cart:"Cart",
+    welcome:"Welcome to vbrano",
+    title:"Choose smartly. Live more comfortably.",
+    sub:"Practical appliances that make everyday life easier.",
+    offer:"View offer →",kitchen:"Kitchen",laundry:"Laundry",
+    cooling:"Cooling",cleaning:"Cleaning",climate:"Climate",
+    care:"Personal care",shop:"Shop now",categories:"Categories",
+    products:"Recommended for you",empty:"No products found.",
+    add:"Add to cart",details:"Product details",
+    p1:"Practical product selection",p2:"For every household",
+    p3:"Smart shopping",aboutText:"Home appliances chosen for everyday life.",
+    total:"Total",checkout:"Checkout",
+    soon:"Checkout is not connected yet.",
+    none:"Your cart is empty.",
+    login:"Log in",track:"Track your order",
+    guide:"All about shopping",contact:"Contact us",
+    brands:"Popular brands",service:"Customer service",
+    terms:"Terms and conditions",privacy:"Privacy policy",
+    returns:"Returns and complaints",
+    h1:"How to order",
+    a1:"Choose a product and add it to your cart. Online checkout is not open yet.",
+    h2:"Delivery",a2:"Delivery information will be added before launch.",
+    h3:"Payment",a3:"Payment information will be added before launch.",
+    h4:"Returns and warranty",a4:"Return and warranty information will be added before launch.",
+    email:"E-mail",pass:"Password",order:"Order number",
+    loginSoon:"Log in is not connected yet.",
+    trackSoon:"Order tracking is not connected yet.",
+    todo:"This information is not available yet.",
+    loading:"Loading products...",
+    loadError:"We couldn't load products. Please try again later.",
+    noDescription:"No product description available yet."
+  },
+  cz: {
+    all:"Všechny produkty",about:"O nás",search:"Hledat",
+    ph:"Co právě hledáte?",cart:"Košík",
+    welcome:"Vítejte na vbrano",
+    title:"Vybírejte chytře. Žijte pohodlněji.",
+    sub:"Praktické spotřebiče, které vám usnadní každý den.",
+    offer:"Zobrazit nabídku →",kitchen:"Kuchyně",laundry:"Praní",
+    cooling:"Chlazení",cleaning:"Úklid",climate:"Klima",
+    care:"Osobní péče",shop:"Nakoupit",categories:"Kategorie",
+    products:"Doporučujeme",empty:"Nic jsme nenašli.",
+    add:"Do košíku",details:"Detail produktu",
+    p1:"Praktický výběr produktů",p2:"Pro každou domácnost",
+    p3:"Chytré nakupování",aboutText:"Domácí spotřebiče pro každodenní život.",
+    total:"Celkem",checkout:"K pokladně",
+    soon:"Pokladna zatím není napojená.",
+    none:"Košík je prázdný.",
+    login:"Přihlásit se",track:"Sledovat objednávku",
+    guide:"Vše o nákupu",contact:"Kontaktujte nás",
+    brands:"Oblíbené značky",service:"Zákaznický servis",
+    terms:"Obchodní podmínky",privacy:"Ochrana osobních údajů",
+    returns:"Vrácení a reklamace",
+    h1:"Jak objednat",
+    a1:"Vyberte produkt a vložte ho do košíku. Online pokladna zatím není otevřená.",
+    h2:"Doprava",a2:"Informace o dopravě doplníme před spuštěním.",
+    h3:"Platba",a3:"Informace o platbě doplníme před spuštěním.",
+    h4:"Vrácení a záruka",a4:"Informace o vrácení a záruce doplníme před spuštěním.",
+    email:"E-mail",pass:"Heslo",order:"Číslo objednávky",
+    loginSoon:"Přihlášení zatím není napojené.",
+    trackSoon:"Sledování zatím není napojené.",
+    todo:"Tato informace zatím není k dispozici.",
+    loading:"Načítání produktů...",
+    loadError:"Produkty se nepodařilo načíst. Zkuste to prosím později.",
+    noDescription:"Popis produktu zatím není k dispozici."
+  }
 };
 
-const EXTRA = {
- en:{login:"Log in",track:"Track your order",guide:"All about shopping",contact:"Contact us",brands:"Popular brands",service:"Customer service",terms:"Terms and conditions",privacy:"Privacy policy",returns:"Returns and complaints",
-  h1:"How to order",a1:"Choose a product and add it to your cart. Online checkout is not open yet.",h2:"Delivery",a2:"[Add your carriers, prices and delivery times.]",h3:"Payment",a3:"[Add the payment methods you accept.]",h4:"Returns and warranty",a4:"[Add your return and warranty rules.]",
-  email:"E-mail",pass:"Password",order:"Order number",loginSoon:"Log in is not connected yet.",trackSoon:"Order tracking is not connected yet.",todo:"This text is not written yet."},
- cz:{login:"Přihlásit se",track:"Sledovat objednávku",guide:"Vše o nákupu",contact:"Kontaktujte nás",brands:"Oblíbené značky",service:"Zákaznický servis",terms:"Obchodní podmínky",privacy:"Ochrana osobních údajů",returns:"Vrácení a reklamace",
-  h1:"Jak objednat",a1:"Vyberte produkt a vložte ho do košíku. Online pokladna zatím není otevřená.",h2:"Doprava",a2:"[Doplňte dopravce, ceny a dodací lhůty.]",h3:"Platba",a3:"[Doplňte přijímané způsoby platby.]",h4:"Vrácení a záruka",a4:"[Doplňte pravidla vrácení a záruky.]",
-  email:"E-mail",pass:"Heslo",order:"Číslo objednávky",loginSoon:"Přihlášení zatím není napojené.",trackSoon:"Sledování zatím není napojené.",todo:"Tento text zatím není napsaný."}
-};
-Object.assign(T.en, EXTRA.en);
-Object.assign(T.cz, EXTRA.cz);
+let lang = "cz";
+let category = "all";
+let query = "";
+let PRODUCTS = [];
+let loading = true;
+let loadError = false;
+const cart = {};
 
-function openModal(type){
+const $ = id => document.getElementById(id);
+const money = n =>
+  Number(n).toLocaleString("cs-CZ") + " Kč";
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url);
+    return ["https:", "http:"].includes(parsed.protocol)
+      ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function normalizeCategory(value) {
+  const v = String(value || "").toLowerCase();
+
+  if (v.includes("kitchen") || v.includes("kuch")) return "kitchen";
+  if (v.includes("laundry") || v.includes("pran")) return "laundry";
+  if (v.includes("cool") || v.includes("chlaz")) return "cooling";
+  if (v.includes("clean") || v.includes("uklid")) return "cleaning";
+  if (v.includes("climate") || v.includes("klima")) return "climate";
+  if (v.includes("care") || v.includes("pece")) return "care";
+
+  return "other";
+}
+
+function getClient() {
+  try {
+    if (typeof supabaseClient !== "undefined") {
+      return supabaseClient;
+    }
+  } catch (error) {}
+
+  return window.supabaseClient || null;
+}
+
+async function loadProducts() {
+  loading = true;
+  loadError = false;
+  render();
+
+  const client = getClient();
+
+  if (!client) {
+    loading = false;
+    loadError = true;
+    render();
+    console.error("Supabase client was not found. Check supabase.js.");
+    return;
+  }
+
+  const { data, error } = await client
+    .from("store_products")
+    .select("id,name,description,image_url,selling_price,category")
+    .order("created_at", { ascending: false });
+
+  loading = false;
+
+  if (error) {
+    console.error("Product loading error:", error);
+    loadError = true;
+    render();
+    return;
+  }
+
+  PRODUCTS = (data || []).map(p => ({
+    id: p.id,
+    name: p.name || "Product",
+    description: p.description || "",
+    img: p.image_url || "",
+    price: Number(p.selling_price || 0),
+    cat: normalizeCategory(p.category),
+    icon: "📦"
+  }));
+
+  render();
+}
+
+function render() {
   const t = T[lang];
-  $("mTitle").textContent = t[type];
-  // Placeholder forms: inputs stay disabled until a backend exists.
-  const field = (label,kind) => `<label>${label}<input type="${kind}" disabled></label>`;
+
+  document.documentElement.lang = lang === "cz" ? "cs" : "en";
+
+  document.querySelectorAll("[data-t]").forEach(el => {
+    el.textContent = t[el.dataset.t] || "";
+  });
+
+  $("q").placeholder = t.ph;
+  $("lang").textContent = lang === "cz" ? "EN" : "CZ";
+
+  $("cats").innerHTML = Object.entries(CATS).map(([key, icon]) => `
+    <button type="button"
+      class="cat ${key === category ? "active" : ""}"
+      onclick="setCat('${key}')">
+      <span>${icon}</span>${t[key]}
+    </button>
+  `).join("");
+
+  if (loading) {
+    $("grid").innerHTML = "";
+    $("empty").hidden = false;
+    $("empty").textContent = t.loading;
+    renderCart();
+    return;
+  }
+
+  if (loadError) {
+    $("grid").innerHTML = "";
+    $("empty").hidden = false;
+    $("empty").textContent = t.loadError;
+    renderCart();
+    return;
+  }
+
+  const normalizedQuery = query.toLowerCase();
+
+  const list = PRODUCTS.filter(p => {
+    const categoryMatch =
+      category === "all" || p.cat === category;
+
+    const searchText =
+      (p.name + " " + p.description).toLowerCase();
+
+    return categoryMatch &&
+      searchText.includes(normalizedQuery);
+  });
+
+  $("grid").innerHTML = list.map(p => {
+    const image = safeImage(p.img);
+
+    return `
+      <article class="card">
+        <div class="pic">
+          ${image
+            ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">`
+            : `<span>${p.icon}</span>`}
+        </div>
+
+        <div class="info">
+          <div class="name">${escapeHTML(p.name)}</div>
+          <div class="price">${money(p.price)}</div>
+
+          <div class="product-actions">
+            <button type="button" class="btn line"
+              onclick="openProduct('${escapeHTML(p.id)}')">
+              ${t.details}
+            </button>
+
+            <button type="button" class="btn"
+              onclick="change('${escapeHTML(p.id)}',1)">
+              ${t.add}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  $("empty").hidden = list.length > 0;
+  if (!list.length) $("empty").textContent = t.empty;
+
+  renderCart();
+}
+
+function openProduct(id) {
+  const p = PRODUCTS.find(item => String(item.id) === String(id));
+  if (!p) return;
+
+  const image = safeImage(p.img);
+
+  $("mTitle").textContent = p.name;
+
+  $("mBody").innerHTML = `
+    ${image
+      ? `<img class="product-detail-image" src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">`
+      : `<div class="pic">${p.icon}</div>`}
+
+    <div class="price">${money(p.price)}</div>
+
+    <p class="product-description">
+      ${escapeHTML(p.description || T[lang].noDescription)}
+    </p>
+
+    <button type="button" class="btn" style="width:100%"
+      onclick="change('${escapeHTML(p.id)}',1); modal.close()">
+      ${T[lang].add}
+    </button>
+  `;
+
+  $("modal").showModal();
+}
+
+function openModal(type) {
+  const t = T[lang];
+  const titles = {
+    login: t.login,
+    track: t.track,
+    terms: t.terms,
+    privacy: t.privacy,
+    returns: t.returns
+  };
+
+  $("mTitle").textContent = titles[type] || t.contact;
+
   let body = `<p>${t.todo}</p>`;
-  if(type==="login") body = `<p><b>${t.loginSoon}</b></p>${field(t.email,"email")}${field(t.pass,"password")}<button type="button" class="btn" disabled>${t.login}</button>`;
-  if(type==="track") body = `<p><b>${t.trackSoon}</b></p>${field(t.order,"text")}<button type="button" class="btn" disabled>${t.track}</button>`;
+
+  if (type === "login") {
+    body = `<p>${t.loginSoon}</p>`;
+  }
+
+  if (type === "track") {
+    body = `<p>${t.trackSoon}</p>`;
+  }
+
   $("mBody").innerHTML = body;
   $("modal").showModal();
 }
 
-let lang = "en", category = "all", query = "";
-const cart = {};
-const $ = id => document.getElementById(id);
-const money = n => n.toLocaleString("cs-CZ") + " Kč";
-const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function renderCart() {
+  let count = 0;
+  let total = 0;
 
-function render(){
-  const t = T[lang];
-  document.documentElement.lang = lang === "cz" ? "cs" : "en";
-  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
-  $("q").placeholder = t.ph;
-  $("lang").textContent = lang === "en" ? "CZ" : "EN";
-
-  $("cats").innerHTML = Object.entries(CATS).map(([key,icon]) =>
-    `<button type="button" class="cat ${key===category?"active":""}" onclick="setCat('${key}')"><span>${icon}</span>${t[key]}</button>`).join("");
-
-  const list = PRODUCTS.filter(p => (category==="all" || p.cat===category) && plain(p[lang]).includes(plain(query)));
-  $("grid").innerHTML = list.map(p => `
-    <article class="card">
-      ${p.old ? `<div class="off">-${Math.round((1-p.price/p.old)*100)}%</div>` : ""}
-      <div class="pic">${p.img ? `<img src="${p.img}" alt="${p[lang]}">` : p.icon}</div>
-      <div class="info">
-        <div class="name">${p[lang]}</div>
-        <div><span class="price">${money(p.price)}</span>${p.old ? `<span class="old">${money(p.old)}</span>` : ""}</div>
-        <button type="button" class="btn" onclick="change(${p.id},1)">${t.add}</button>
-      </div>
-    </article>`).join("");
-  $("empty").hidden = list.length > 0;
-  renderCart();
-}
-
-function renderCart(){
-  let count = 0, total = 0;
-  const rows = PRODUCTS.filter(p => cart[p.id]).map(p => {
+  const rows = PRODUCTS.filter(p => cart[p.id] > 0).map(p => {
     count += cart[p.id];
     total += cart[p.id] * p.price;
-    return `<div class="row"><span>${p[lang]}<br><b>${money(p.price)}</b></span>
-      <span><button type="button" onclick="change(${p.id},-1)">−</button> ${cart[p.id]} <button type="button" onclick="change(${p.id},1)">+</button></span></div>`;
+
+    return `
+      <div class="row">
+        <span>${escapeHTML(p.name)}<br>
+          <b>${money(p.price)}</b>
+        </span>
+        <span>
+          <button type="button" onclick="change('${escapeHTML(p.id)}',-1)">−</button>
+          ${cart[p.id]}
+          <button type="button" onclick="change('${escapeHTML(p.id)}',1)">+</button>
+        </span>
+      </div>
+    `;
   });
-  $("items").innerHTML = rows.join("") || `<p class="row">${T[lang].none}</p>`;
+
+  $("items").innerHTML = rows.join("") ||
+    `<p class="row">${T[lang].none}</p>`;
+
   $("count").textContent = count;
   $("total").textContent = money(total);
 }
 
-function change(id,step){
-  cart[id] = Math.max(0,(cart[id]||0)+step);
+function change(id, step) {
+  cart[id] = Math.max(0, (cart[id] || 0) + step);
   renderCart();
 }
-function setCat(key){ category = key; render(); }
-function goTo(key){ query = ""; $("q").value = ""; setCat(key); $("cats").parentElement.scrollIntoView(); }
 
-$("lang").onclick = () => { lang = lang==="en" ? "cz" : "en"; render(); };
+function setCat(key) {
+  category = key;
+  render();
+}
+
+function goTo(key) {
+  query = "";
+  $("q").value = "";
+  category = key;
+  render();
+  $("products").scrollIntoView();
+}
+
+$("lang").onclick = () => {
+  lang = lang === "cz" ? "en" : "cz";
+  render();
+};
+
 $("openCart").onclick = () => $("cartBox").showModal();
-$("q").oninput = e => { query = e.target.value; render(); };
-$("searchForm").onsubmit = e => { e.preventDefault(); $("products").scrollIntoView(); };
 
-render();
-</script>
+$("q").oninput = e => {
+  query = e.target.value.toLowerCase();
+  render();
+};
+
+$("searchForm").onsubmit = e => {
+  e.preventDefault();
+  $("products").scrollIntoView();
+};
+
+loadProducts();
 </body>
 </html>
 
