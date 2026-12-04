@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -7,9 +7,7 @@
   <title>Produkt | vbráno.</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -34,9 +32,7 @@
       text-decoration: none;
     }
 
-    .logo span {
-      color: #e4572e;
-    }
+    .logo span { color: #e4572e; }
 
     .back-link {
       color: #182338;
@@ -56,18 +52,22 @@
       font-size: 14px;
     }
 
+    .breadcrumb a {
+      color: #606979;
+      text-decoration: none;
+    }
+
     .product-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 45px;
       background: white;
       padding: 30px;
       border-radius: 14px;
+      align-items: start;
     }
 
-    .image-area {
-      min-width: 0;
-    }
+    .image-area { min-width: 0; }
 
     .main-image {
       width: 100%;
@@ -85,8 +85,49 @@
       margin-top: 12px;
     }
 
+    .description-area {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e8eaf0;
+    }
+
+    .description-area h2 {
+      font-size: 21px;
+      margin: 0 0 14px;
+    }
+
+    .description {
+      color: #606979;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .description-details summary {
+      display: inline-block;
+      margin-top: 12px;
+      color: #e4572e;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .description-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .description-details summary::after {
+      content: "＋";
+      margin-left: 7px;
+    }
+
+    .description-details[open] summary::after {
+      content: "−";
+    }
+
     .product-info {
       padding: 15px 0;
+      position: sticky;
+      top: 20px;
     }
 
     .category {
@@ -98,28 +139,43 @@
 
     h1 {
       font-size: 32px;
+      line-height: 1.25;
       margin: 12px 0;
     }
 
     .price {
-      font-size: 29px;
+      font-size: 30px;
       font-weight: 800;
-      margin: 20px 0;
+      margin: 22px 0;
     }
 
-    .description {
-      color: #606979;
-      line-height: 1.8;
-      white-space: pre-wrap;
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 25px 0;
+    }
+
+    .quantity-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .quantity-input {
+      width: 90px;
+      padding: 12px;
+      border: 1px solid #d9dde5;
+      border-radius: 7px;
+      font-size: 16px;
     }
 
     .buy-button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 15px 28px;
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px 20px;
       background: #e4572e;
       color: white;
-      text-decoration: none;
       border: none;
       border-radius: 8px;
       font-size: 16px;
@@ -127,12 +183,10 @@
       cursor: pointer;
     }
 
-    .buy-button:hover {
-      background: #c94724;
-    }
+    .buy-button:hover { background: #c94724; }
 
     .extra-sections {
-      margin-top: 35px;
+      margin-top: 30px;
       background: white;
       border-radius: 14px;
       padding: 30px;
@@ -148,12 +202,6 @@
       line-height: 1.7;
     }
 
-    .section-divider {
-      border: 0;
-      border-top: 1px solid #eee;
-      margin: 28px 0;
-    }
-
     .status {
       text-align: center;
       padding: 80px 20px;
@@ -161,20 +209,19 @@
     }
 
     /* Image zoom */
+
     .zoom-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0,0,0,0.92);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 25px;
     }
 
-    .zoom-overlay.active {
-      display: flex;
-    }
+    .zoom-overlay.active { display: flex; }
 
     .zoom-image {
       max-width: 90%;
@@ -201,22 +248,21 @@
     }
 
     @media (max-width: 750px) {
+      main { margin: 25px auto; }
+
       .product-layout {
         grid-template-columns: 1fr;
         gap: 20px;
         padding: 18px;
       }
 
-      .main-image {
-        height: 300px;
-      }
+      .main-image { height: 300px; }
 
-      h1 {
-        font-size: 25px;
-      }
+      h1 { font-size: 25px; }
 
       .product-info {
         padding: 0;
+        position: static;
       }
     }
   </style>
@@ -240,8 +286,8 @@
 </main>
 
 <div class="zoom-overlay" id="zoomOverlay">
-  <button class="zoom-close" id="zoomClose" aria-label="Close">&times;</button>
-  <img class="zoom-image" id="zoomImage" alt="Enlarged product image">
+  <button class="zoom-close" id="zoomClose" aria-label="Zavřít">&times;</button>
+  <img class="zoom-image" id="zoomImage" alt="Zvětšený obrázek produktu">
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -277,22 +323,23 @@
       return;
     }
 
-  const client = typeof supabaseClient !== "undefined"
-  ? supabaseClient
-  : window.supabaseClient;
+    const client = typeof supabaseClient !== "undefined"
+      ? supabaseClient
+      : window.supabaseClient;
 
-if (!client) {
-  content.textContent = "Nepodařilo se připojit k obchodu.";
-  return;
-}
+    if (!client) {
+      content.textContent = "Nepodařilo se připojit k obchodu.";
+      return;
+    }
 
-const { data: product, error } = await client
-  .from("store_products")
-  .select("id, name, description, image_url, selling_price, category")
-  .eq("id", productId)
-  .single();
+    const { data: product, error } = await client
+      .from("store_products")
+      .select("id, name, description, image_url, selling_price, category")
+      .eq("id", productId)
+      .single();
 
     if (error || !product) {
+      console.error("Product loading error:", error);
       content.textContent = "Produkt se nepodařilo načíst.";
       return;
     }
@@ -302,9 +349,18 @@ const { data: product, error } = await client
 
     document.title = product.name + " | vbráno.";
 
+    const fullDescription = product.description ||
+      "Popis produktu bude brzy doplněn.";
+
+    const shortDescription = fullDescription.length > 180
+      ? fullDescription.substring(0, 180).trim() + "…"
+      : fullDescription;
+
     content.className = "";
+
     content.innerHTML = `
       <div class="product-layout">
+
         <div class="image-area">
           <img
             class="main-image"
@@ -312,91 +368,10 @@ const { data: product, error } = await client
             src="${escapeHTML(image)}"
             alt="${escapeHTML(product.name)}"
           >
+
           <div class="zoom-hint">
             Klikněte na obrázek pro zvětšení
           </div>
-        </div>
 
-        <div class="product-info">
-          <div class="category">
-            ${escapeHTML(product.category || "Produkt")}
-          </div>
-
-          <h1>${escapeHTML(product.name)}</h1>
-
-          <div class="price">
-            ${formatPrice(product.selling_price)}
-          </div>
-
-          <hr class="section-divider">
-
-          <h2>Popis produktu</h2>
-
-          <div class="description">
-            ${escapeHTML(product.description || "Popis produktu bude brzy doplněn.")}
-          </div>
-
-          <a href="index.html" class="buy-button">
-            Zpět k nákupu
-          </a>
-        </div>
-      </div>
-
-      <div class="extra-sections">
-        <h2>Fotografie a videa</h2>
-        <p class="coming-soon">
-          Další fotografie a produktová videa budou doplněna.
-        </p>
-
-        <hr class="section-divider">
-
-        <h2>Hodnocení zákazníků</h2>
-        <p class="coming-soon">
-          Zákaznické recenze budou brzy k dispozici.
-        </p>
-      </div>
-    `;
-
-    const mainImage = document.getElementById("mainProductImage");
-
-    mainImage.addEventListener("click", () => {
-      openZoom(image);
-    });
-  }
-
-  const zoomOverlay = document.getElementById("zoomOverlay");
-  const zoomImage = document.getElementById("zoomImage");
-  
-
-  function openZoom(image) {
-    zoomImage.src = image;
-    zoomImage.classList.remove("zoomed");
-    zoomOverlay.classList.add("active");
-  }
-
-  function closeZoom() {
-    zoomOverlay.classList.remove("active");
-    zoomImage.classList.remove("zoomed");
-  }
-
-  document.getElementById("zoomClose")
-    .addEventListener("click", closeZoom);
-
-  zoomOverlay.addEventListener("click", event => {
-    if (event.target === zoomOverlay) closeZoom();
-  });
-
-  zoomImage.addEventListener("click", () => {
-    zoomImage.classList.toggle("zoomed");
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeZoom();
-  });
-
-  loadProduct();
-</script>
-
-</body>
-</html>
+          <div class="description-area
 
