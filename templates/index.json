@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": {"type":"hero-banner","settings":{"eyebrow":"VÍTEJTE VE VBRÁNO.","heading":"Praktické věci pro pohodlnější domov.","text":"Objevte produkty, které vám zpříjemní každý den.","button_label":"Prohlédnout produkty"}},
+    "featured": {"type":"featured-collection","settings":{"title":"Oblíbené produkty","products_to_show":8}}
+  },
+  "order": ["hero","featured"]
+}
