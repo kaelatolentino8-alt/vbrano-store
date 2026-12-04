@@ -636,38 +636,44 @@
     const start = image.getBoundingClientRect();
     const end = cartButton.getBoundingClientRect();
 
-    const flying = image.cloneNode();
+    // Clone the actual product photo so the original stays in place.
+    const flying = image.cloneNode(true);
     flying.className = "fly-image";
+    flying.style.position = "fixed";
+    flying.style.display = "block";
     flying.style.left = start.left + "px";
     flying.style.top = start.top + "px";
     flying.style.width = start.width + "px";
     flying.style.height = start.height + "px";
-    flying.style.transformOrigin = "center center";
+    flying.style.opacity = "1";
+    flying.style.transform = "scale(1)";
+    flying.style.zIndex = "99999";
+    flying.style.pointerEvents = "none";
     document.body.appendChild(flying);
 
-    const dx = (end.left + end.width / 2) - (start.left + start.width / 2);
-    const dy = (end.top + end.height / 2) - (start.top + start.height / 2);
+    // Force the browser to paint the starting position before moving it.
+    flying.getBoundingClientRect();
 
-    // Web Animations starts from the measured image position, so the flight
-    // remains visible even when the browser batches CSS layout updates.
-    const animation = flying.animate([
-      { transform: "translate(0, 0) scale(1)", opacity: 1 },
-      { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: .15 }
-    ], {
-      duration: 750,
-      easing: "cubic-bezier(.2,.8,.3,1)",
-      fill: "forwards"
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        flying.style.left = (end.left + end.width / 2 - 20) + "px";
+        flying.style.top = (end.top + end.height / 2 - 20) + "px";
+        flying.style.width = "40px";
+        flying.style.height = "40px";
+        flying.style.opacity = "0.15";
+        flying.style.transform = "scale(.25)";
+      });
     });
 
-    animation.onfinish = () => flying.remove();
+    window.setTimeout(() => flying.remove(), 850);
 
     [cartButton, document.getElementById("headerCart")].forEach(button => {
+      if (!button) return;
       button.classList.remove("cart-bounce");
       void button.offsetWidth;
       button.classList.add("cart-bounce");
     });
   }
-
   function showCartToast() {
     const toast = document.getElementById("cartToast");
     toast.classList.add("visible");
