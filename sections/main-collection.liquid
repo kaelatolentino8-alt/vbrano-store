@@ -1,0 +1,8 @@
+<section class="page-width section-space">
+  <header class="collection-header"><p class="eyebrow">VBRÁNO.</p><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}</header>
+  {% paginate collection.products by 16 %}
+    <div class="product-grid">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<p>V této kolekci zatím nejsou žádné produkty.</p>{% endfor %}</div>
+    {% if paginate.pages > 1 %}<nav class="pagination">{{ paginate | default_pagination }}</nav>{% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}{"name":"Main collection","settings":[]} {% endschema %}
