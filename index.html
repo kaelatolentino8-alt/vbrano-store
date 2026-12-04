@@ -501,22 +501,23 @@ function render() {
             : `<span>${p.icon}</span>`}
         </div>
 
-        <div class="info">
-          <div class="name">${escapeHTML(p.name)}</div>
-          <div class="price">${money(p.price)}</div>
+ <div class="info">
+  <div class="name">${escapeHTML(p.name)}</div>
+  <div class="price">${money(p.price)}</div>
 
-         <button type="button" class="btn line"
-          onclick="event.stopPropagation(); openProduct(this.dataset.id)"
-          data-id="${escapeHTML(p.id)}">
-          ${t.details}
-        </button>
+  <div class="product-actions">
+    <button type="button" class="btn line"
+      onclick="openProduct(this.dataset.id)"
+      data-id="${escapeHTML(p.id)}">
+      ${t.details}
+    </button>
 
-            <button type="button" class="btn"
-              onclick="change('${escapeHTML(p.id)}',1)">
-              ${t.add}
-            </button>
-          </div>
-        </div>
+    <button type="button" class="btn"
+      onclick="change('${escapeHTML(p.id)}',1)">
+      ${t.add}
+    </button>
+  </div>
+</div>
       </article>
     `;
   }).join("");
@@ -646,7 +647,7 @@ $("searchForm").onsubmit = e => {
 };
 
 loadProducts();
-</script)
+</script>
 </body>
 </html>
 
