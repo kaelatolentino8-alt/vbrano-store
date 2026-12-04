@@ -1,1 +1,85 @@
 
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="vbráno.cz – Praktické domácí spotřebiče pro každodenní život.">
+  <title>vbráno. | Chytřejší domácnost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <a class="logo" href="#">vbráno<span>.</span></a>
+
+    <nav>
+      <a href="#home">Domů</a>
+      <a href="#categories">Kategorie</a>
+      <a href="#products">Produkty</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="languageToggle">EN</button>
+      <button id="cartButton">Košík (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">CHYTRÝ VÝBĚR PRO VAŠI DOMÁCNOST</p>
+        <h1>Chytřejší domácnost začíná správným výběrem.</h1>
+        <p>Objevte praktické spotřebiče, které vám usnadní každý den.</p>
+        <a class="primary-button" href="#products">Prohlédnout produkty</a>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OBLÍBENÉ KATEGORIE</p>
+          <h2>Nakupujte podle kategorií</h2>
+        </div>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="#products">
+          <span>🍳</span>
+          <h3>Kuchyňské spotřebiče</h3>
+        </a>
+
+        <a class="category-card" href="#products">
+          <span>🧹</span>
+          <h3>Úklidové spotřebiče</h3>
+        </a>
+
+        <a class="category-card" href="#products">
+          <span>🌿</span>
+          <h3>Domácí pohodlí</h3>
+        </a>
+
+        <a class="category-card" href="#products">
+          <span>🏠</span>
+          <h3>Malé spotřebiče</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <p class="eyebrow">NÁŠ VÝBĚR</p>
+      <h2>Objevte naše produkty</h2>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">vbráno<span>.</span></a>
+    <p>Chytřejší výběr pro každodenní život.</p>
+    <p>© 2026 vbráno.cz</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
