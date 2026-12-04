@@ -101,6 +101,7 @@ section,footer{scroll-margin-top:130px}
 #modal p{margin:10px 0;line-height:1.5}
 #modal .btn:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:800px){.quick,.brands{grid-template-columns:repeat(2,1fr)}.help,.cols{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-left:16px}}
+.fly-image{position:fixed;z-index:99999;pointer-events:none;object-fit:contain;border-radius:10px;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s ease;will-change:transform,opacity}.cart-bounce{animation:cartBounce .4s ease}@keyframes cartBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
  
 .product-actions {
   display: flex;
@@ -520,7 +521,7 @@ function render() {
             </button>
 
             <button type="button" class="btn"
-              onclick="event.stopPropagation(); change('${escapeHTML(p.id)}',1)">
+              onclick="event.stopPropagation(); change('${escapeHTML(p.id)}',1,this)">
               ${t.add}
             </button>
           </div>
@@ -598,12 +599,46 @@ function renderCart() {
   $("total").textContent = money(total);
 }
 
-function change(id, step) {
+function flyToCart(sourceElement) {
+  const source = sourceElement?.closest(".card")?.querySelector(".pic img");
+  const target = $("openCart");
+  if (!source || !target) return;
+
+  const start = source.getBoundingClientRect();
+  const end = target.getBoundingClientRect();
+  if (!start.width || !start.height || !end.width || !end.height) return;
+
+  const flying = source.cloneNode(true);
+  flying.className = "fly-image";
+  Object.assign(flying.style, {
+    left: start.left + "px",
+    top: start.top + "px",
+    width: start.width + "px",
+    height: start.height + "px",
+    transform: "translate(0,0) scale(1)",
+    opacity: "1"
+  });
+  document.body.appendChild(flying);
+  flying.getBoundingClientRect();
+
+  const dx = end.left + end.width / 2 - (start.left + start.width / 2);
+  const dy = end.top + end.height / 2 - (start.top + start.height / 2);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    flying.style.transform = "translate(" + dx + "px," + dy + "px) scale(.08)";
+    flying.style.opacity = ".1";
+  }));
+  setTimeout(() => flying.remove(), 750);
+
+  target.classList.remove("cart-bounce");
+  void target.offsetWidth;
+  target.classList.add("cart-bounce");
+}
+
+function change(id, step, sourceElement) {
   cart[id] = Math.max(0, (cart[id] || 0) + step);
-
   localStorage.setItem("vbrano_cart", JSON.stringify(cart));
-
   renderCart();
+  if (step > 0 && sourceElement) flyToCart(sourceElement);
 }
 
 function setCat(key) {
