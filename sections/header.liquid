@@ -1,0 +1,18 @@
+<div class="announcement">{{ settings.announcement | escape }}</div>
+<header class="site-header">
+  <div class="header-inner page-width">
+    <a class="brand" href="{{ routes.root_url }}">{{ shop.name | escape }}<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Hlavní navigace">
+      {% for link in linklists.main-menu.links %}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" aria-label="Hledat">Hledat</a>
+      <a href="{{ routes.cart_url }}" class="cart-link">Košík <span class="cart-count">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{"name":"Header","settings":[]}
+{% endschema %}
