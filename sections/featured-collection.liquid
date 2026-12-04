@@ -1,0 +1,15 @@
+<section class="page-width section-space">
+  <div class="section-heading"><div><p class="eyebrow">VÝBĚR VBRÁNO.</p><h2>{{ section.settings.title | escape }}</h2></div><a href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">Zobrazit vše →</a></div>
+  {% assign chosen_collection = section.settings.collection %}
+  {% if chosen_collection == blank %}{% assign chosen_collection = collections.all %}{% endif %}
+  <div class="product-grid">
+    {% for product in chosen_collection.products limit: section.settings.products_to_show %}
+      {% render 'product-card', product: product %}
+    {% else %}
+      <p>Produkty se zde zobrazí po přidání do kolekce.</p>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Featured collection","settings":[{"type":"text","id":"title","label":"Title","default":"Oblíbené produkty"},{"type":"collection","id":"collection","label":"Collection"},{"type":"range","id":"products_to_show","label":"Products to show","min":2,"max":12,"step":1,"default":8}],"presets":[{"name":"Featured collection"}]}
+{% endschema %}
