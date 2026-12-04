@@ -280,6 +280,87 @@
 
       header { padding: 16px 20px; }
     }
+    .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-cart {
+  background: #e4572e;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+#cartCount {
+  background: #ffc247;
+  color: #182338;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-left: 5px;
+}
+
+.fly-image {
+  position: fixed;
+  z-index: 2000;
+  object-fit: contain;
+  pointer-events: none;
+  transition: all 0.7s cubic-bezier(.2,.8,.3,1);
+  border-radius: 10px;
+}
+
+.cart-dialog {
+  width: min(420px, 95%);
+  margin: auto;
+  border: 0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.cart-dialog::backdrop {
+  background: rgba(0,0,0,.5);
+}
+
+.cart-dialog h2 {
+  margin-bottom: 18px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.cart-dialog button {
+  cursor: pointer;
+}
+
+@media(max-width: 550px) {
+  .header-actions {
+    gap: 8px;
+  }
+
+  .back-link {
+    font-size: 12px;
+  }
+
+  .header-cart {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
   </style>
 </head>
 
