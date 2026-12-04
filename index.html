@@ -1,211 +1,324 @@
-
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="vbráno.cz – Objevte praktické domácí spotřebiče za skvělé ceny.">
-  <title>vbráno. | Chytřejší výběr</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vbrano | Home appliances</title>
+<style>
+:root{--brand:#e4572e;--brand-dark:#bf3f1b;--navy:#182338;--accent:#ffc247;--bg:#f4f4f6;--card:#fff;--text:#23252b;--muted:#6f737d;--line:#e6e6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
 
+header{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:flex-end;gap:16px;padding-top:6px;font-size:13px}
+.top a{color:#fff;text-decoration:none}
+.top button{background:none;color:#fff;font-weight:700}
+.head{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:30px;font-weight:800;letter-spacing:-1px}
+.logo b{color:var(--accent)}
+.search{flex:1;display:flex;background:#fff;border-radius:8px;padding:4px}
+.search input{flex:1;min-width:0;border:0;padding:8px 12px}
+.btn{background:var(--brand);color:#fff;border-radius:6px;padding:10px 20px;font-weight:700;transition:.15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.gold{background:var(--accent);color:var(--navy)}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.line:hover{background:#fff0ec}
+.cart-btn{background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:11px 16px;font-weight:700;white-space:nowrap}
+.badge{background:var(--accent);color:var(--navy);border-radius:20px;padding:1px 8px;margin-left:4px}
+
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:20px}
+.banner{border-radius:12px;padding:48px 40px;background:var(--navy);color:#fff}
+.banner h1{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:10px 0 14px}
+.banner p{color:#c9d0df;margin-bottom:24px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.side{display:grid;gap:12px}
+.tile{border-radius:12px;padding:24px;background:#fff0ec;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
+.tile:last-child{background:#fff6df}
+
+section{margin-top:24px}
+.panel{background:var(--card);border-radius:12px;padding:20px}
+h2{font-size:20px;margin-bottom:16px}
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 6px;font-weight:600;font-size:14px}
+.cat span{display:block;font-size:34px;margin-bottom:6px}
+.cat:hover,.cat.active{border-color:var(--brand);background:#fff0ec}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:.15s}
+.card:hover{border-color:var(--brand);box-shadow:0 8px 20px rgba(0,0,0,.08);transform:translateY(-3px)}
+.pic{aspect-ratio:1;background:#f8f8fa;display:grid;place-items:center;font-size:76px}
+.pic img{width:100%;height:100%;object-fit:contain}
+.off{position:absolute;top:0;right:0;background:var(--accent);color:var(--navy);font-weight:800;font-size:13px;padding:5px 9px;border-bottom-left-radius:8px}
+.info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.name{font-size:14px;line-height:1.35;flex:1}
+.price{color:var(--brand);font-size:20px;font-weight:800}
+.old{color:var(--muted);text-decoration:line-through;font-size:13px;margin-left:6px;font-weight:400}
+
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.perks div{background:#fff;border-radius:12px;padding:20px;text-align:center;font-weight:700}
+
+footer{background:var(--navy);color:#c9d0df;margin-top:40px;padding:32px 0;font-size:14px}
+
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(400px,100%);border:0;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.row button{background:var(--bg);border-radius:6px;padding:4px 10px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:16px 0}
+
+@media(max-width:800px){
+  .hero,.perks{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .head{flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .search{order:3;flex-basis:100%}
+  .banner{padding:32px 24px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+.banner{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 20%,#e4572e 0,transparent 45%),var(--navy)}
+.banner::after{content:"🏠";position:absolute;right:20px;bottom:-20px;font-size:150px;opacity:.18;pointer-events:none}
+section,footer{scroll-margin-top:130px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick button,.help details{background:#fff;color:var(--text);border-radius:12px;padding:18px;font-weight:700}
+.quick button{transition:.15s}
+.quick button:hover{box-shadow:0 8px 20px rgba(0,0,0,.1);transform:translateY(-3px)}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.brands div{border:1px solid var(--line);border-radius:10px;padding:20px 4px;text-align:center;font-weight:800;color:var(--navy);letter-spacing:1px}
+.help{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.help details{border:1px solid var(--line)}
+.help summary{cursor:pointer}
+.help p{font-weight:400;margin-top:10px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols h3{color:#fff;margin-bottom:10px;font-size:15px}
+.cols button{display:block;background:none;color:inherit;padding:4px 0;text-align:left}
+.cols button:hover{color:var(--accent)}
+.cols p{padding:4px 0}
+#modal{margin:auto;height:fit-content;max-height:90%;border-radius:14px;width:min(440px,92%)}
+#modal input{display:block;width:100%;border:1px solid var(--line);border-radius:6px;padding:10px;margin:6px 0 14px}
+#modal p{margin:10px 0;line-height:1.5}
+#modal .btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:800px){.quick,.brands{grid-template-columns:repeat(2,1fr)}.help,.cols{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-left:16px}}
+</style>
+</head>
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <a class="logo" href="#home">vbráno<span>.</span></a>
+<header>
+  <div class="wrap top">
+    <a href="#products" data-t="all"></a>
+    <a href="#about" data-t="about"></a>
+    <button type="button" onclick="openModal('track')" data-t="track"></button>
+    <button type="button" onclick="openModal('login')">👤 <span data-t="login"></span></button>
+    <button id="lang" type="button">CZ</button>
+  </div>
+  <div class="wrap head">
+    <a href="#" class="logo" translate="no" aria-label="vbrano home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#fff"/>
+        <path d="M10 13l10 15 10-15" fill="none" stroke="#e4572e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="11" r="3.5" fill="#ffc247"/>
+      </svg>
+      <span>vbrano<b>.</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <input id="q" type="search" aria-label="Search">
+      <button class="btn" data-t="search"></button>
+    </form>
+    <button class="cart-btn" id="openCart" type="button">🛒 <span data-t="cart"></span><span class="badge" id="count">0</span></button>
+  </div>
+</header>
 
-    <div class="search-box">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Co právě hledáte?"
-        aria-label="Hledat produkty"
-      >
-      <button id="searchButton" aria-label="Hledat">⌕</button>
+<main class="wrap">
+  <div class="hero">
+    <div class="banner">
+      <div class="eyebrow" data-t="welcome"></div>
+      <h1 data-t="title"></h1>
+      <p data-t="sub"></p>
+      <button class="btn gold" type="button" onclick="goTo('all')" data-t="offer"></button>
     </div>
-
-    <div class="header-actions">
-      <button id="languageToggle">EN</button>
-      <button id="cartButton">
-        🛒 Košík (<span id="cartCount">0</span>)
-      </button>
-    </div>
-  </header>
-
-  <!-- NAVIGATION -->
-  <nav class="main-nav">
-    <a href="#home">Domů</a>
-    <a href="#categories">Kategorie</a>
-    <a href="#products">Všechny produkty</a>
-    <a href="#about">O nás</a>
-  </nav>
-
-  <main>
-
-    <!-- HERO BANNER -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">VÍTEJTE NA VBRÁNO.CZ</p>
-
-        <h1>Vybírejte chytře. Žijte pohodlněji.</h1>
-
-        <p>
-          Objevte praktické spotřebiče, které vám
-          usnadní každodenní život.
-        </p>
-
-        <a href="#products" class="primary-button">
-          Prohlédnout nabídku →
-        </a>
-      </div>
-    </section>
-
-    <!-- BENEFITS -->
-    <section class="benefits">
-      <div>🚚 <span>Praktický výběr produktů</span></div>
-      <div>🏠 <span>Pro každou domácnost</span></div>
-      <div>💡 <span>Chytré nakupování</span></div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="section" id="categories">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">NAKUPUJTE JEDNODUŠE</p>
-          <h2>Oblíbené kategorie</h2>
-        </div>
-      </div>
-
-      <div class="category-grid">
-
-        <button class="category-card" data-category="Kitchen">
-          <span>🍳</span>
-          <h3>Kuchyňské spotřebiče</h3>
-        </button>
-
-        <button class="category-card" data-category="Cleaning">
-          <span>🧹</span>
-          <h3>Úklidové spotřebiče</h3>
-        </button>
-
-        <button class="category-card" data-category="Comfort">
-          <span>🌿</span>
-          <h3>Domácí pohodlí</h3>
-        </button>
-
-        <button class="category-card" data-category="All">
-          <span>🏠</span>
-          <h3>Všechny produkty</h3>
-        </button>
-
-      </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="section" id="products">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">NÁŠ VÝBĚR</p>
-          <h2>Objevte naše produkty</h2>
-        </div>
-      </div>
-
-      <div class="product-toolbar">
-        <p id="productCount">Naše nabídka</p>
-
-        <select id="sortProducts" aria-label="Seřadit produkty">
-          <option value="default">Doporučené</option>
-          <option value="low">Nejlevnější</option>
-          <option value="high">Nejdražší</option>
-          <option value="name">Podle názvu</option>
-        </select>
-      </div>
-
-      <div id="productGrid" class="product-grid">
-        <!-- Products are added using JavaScript -->
-      </div>
-
-      <p id="noProducts" hidden>
-        Žádné produkty nebyly nalezeny.
-      </p>
-
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about-section" id="about">
-      <div>
-        <p class="eyebrow">O VBRÁNO</p>
-        <h2>Výběr, který dává smysl.</h2>
-        <p>
-          Naším cílem je pomáhat vám objevovat praktické
-          produkty pro moderní domácnost.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PRODUCT INFORMATION MODAL -->
-  <div class="info-overlay" id="infoOverlay">
-    <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-      <button class="info-close" id="closeInfo" aria-label="Close">✕</button>
-
-      <div class="info-content">
-        <img id="infoImage" src="" alt="Product image">
-
-        <div class="info-details">
-          <p class="eyebrow">INFORMACE O PRODUKTU</p>
-          <h2 id="infoTitle">Product name</h2>
-          <p id="infoDescription">Product description</p>
-          <p class="info-price" id="infoPrice"></p>
-          <button class="primary-button" id="infoAddToCart">
-            Přidat do košíku
-          </button>
-        </div>
-      </div>
+    <div class="side">
+      <div class="tile"><h3>☕ <span data-t="kitchen"></span></h3><button class="btn line" type="button" onclick="goTo('kitchen')" data-t="shop"></button></div>
+      <div class="tile"><h3>🧺 <span data-t="laundry"></span></h3><button class="btn line" type="button" onclick="goTo('laundry')" data-t="shop"></button></div>
     </div>
   </div>
 
-  <!-- SHOPPING CART -->
-  <div class="cart-overlay" id="cartOverlay"></div>
+  <section class="quick">
+    <button type="button" onclick="openModal('track')">📦 <span data-t="track"></span></button>
+    <button type="button" onclick="openModal('login')">👤 <span data-t="login"></span></button>
+    <button type="button" onclick="$('help').scrollIntoView()">🛒 <span data-t="guide"></span></button>
+    <button type="button" onclick="$('about').scrollIntoView()">💬 <span data-t="contact"></span></button>
+  </section>
 
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <h2>Váš košík</h2>
-      <button id="closeCart" aria-label="Zavřít košík">✕</button>
+  <section class="panel">
+    <h2 data-t="categories"></h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="panel">
+    <h2 data-t="brands"></h2>
+    <!-- Sample names: replace with brands you actually sell -->
+    <div class="brands" translate="no"><div>NORDIVA</div><div>KUCHARO</div><div>AQUELLE</div><div>VOLTERO</div><div>FRIOLA</div><div>PURIVO</div></div>
+  </section>
+
+  <section id="products">
+    <h2 data-t="products"></h2>
+    <div class="grid" id="grid"></div>
+    <p id="empty" hidden data-t="empty"></p>
+  </section>
+
+  <section class="panel" id="help">
+    <h2 data-t="guide"></h2>
+    <div class="help">
+      <details><summary data-t="h1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="h2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="h3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="h4"></summary><p data-t="a4"></p></details>
     </div>
+  </section>
 
-    <div id="cartItems">
-      <p>Váš košík je zatím prázdný.</p>
+  <section class="perks">
+    <div>🚚 <span data-t="p1"></span></div>
+    <div>🏠 <span data-t="p2"></span></div>
+    <div>💡 <span data-t="p3"></span></div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap cols">
+    <div><h2 translate="no">vbrano.</h2><p data-t="aboutText"></p></div>
+    <div>
+      <h3 data-t="service"></h3>
+      <button type="button" onclick="openModal('track')" data-t="track"></button>
+      <button type="button" onclick="openModal('terms')" data-t="terms"></button>
+      <button type="button" onclick="openModal('privacy')" data-t="privacy"></button>
+      <button type="button" onclick="openModal('returns')" data-t="returns"></button>
     </div>
-
-    <div class="cart-footer">
-      <p>Celkem: <strong id="cartSubtotal">0 Kč</strong></p>
-      <button id="checkoutButton" class="primary-button" disabled>
-        Pokračovat k objednávce
-      </button>
-      <small>Demo verze – objednávky zatím nejsou aktivní.</small>
+    <div>
+      <!-- Replace the [brackets] with your real details -->
+      <h3 data-t="contact"></h3>
+      <p>📧 [your e-mail]</p><p>📞 [your phone]</p><p>📍 [your address]</p>
+      <p>🕘 [opening hours]</p><p>🏢 [company name, IČO]</p>
     </div>
-  </aside>
+  </div>
+</footer>
 
-  <!-- FOOTER -->
-  <footer>
-    <a class="logo" href="#home">vbráno<span>.</span></a>
-    <p>Chytřejší výběr pro každodenní život.</p>
-    <p>© 2026 vbráno.cz. Všechna práva vyhrazena.</p>
-  </footer>
-  
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script src="supabase.js"></script>
- <script src="script.js"></script>
+<dialog id="modal">
+  <div class="row"><h2 id="mTitle"></h2><button type="button" onclick="modal.close()" aria-label="Close">✕</button></div>
+  <div id="mBody"></div>
+</dialog>
 
-  
+<dialog id="cartBox">
+  <div class="row"><h2 data-t="cart"></h2><button type="button" onclick="cartBox.close()" aria-label="Close">✕</button></div>
+  <div id="items"></div>
+  <div class="total"><span data-t="total"></span><span id="total"></span></div>
+  <button class="btn" type="button" style="width:100%" onclick="alert(T[lang].soon)" data-t="checkout"></button>
+</dialog>
+
+<script>
+// ===== EDIT YOUR PRODUCTS HERE (sample data) =====
+// To use a photo, add: img:"images/kettle.jpg"
+// Add "old" only for a real previous price.
+const PRODUCTS = [
+  {id:1, cat:"kitchen",  icon:"☕", price:3490, old:3990, en:"Automatic coffee machine", cz:"Automatický kávovar"},
+  {id:2, cat:"kitchen",  icon:"🫖", price:690,            en:"Electric kettle 1.7 l",    cz:"Rychlovarná konvice 1,7 l"},
+  {id:3, cat:"kitchen",  icon:"🍲", price:2290,           en:"Microwave oven 20 l",      cz:"Mikrovlnná trouba 20 l"},
+  {id:4, cat:"laundry",  icon:"🧺", price:8990, old:9990, en:"Washing machine 7 kg",     cz:"Pračka 7 kg"},
+  {id:5, cat:"cooling",  icon:"🧊", price:11490,          en:"Fridge freezer",           cz:"Lednice s mrazákem"},
+  {id:6, cat:"cleaning", icon:"🧹", price:2990,           en:"Cordless vacuum cleaner",  cz:"Tyčový vysavač"},
+  {id:7, cat:"climate",  icon:"🌀", price:890,            en:"Standing fan",             cz:"Stojanový ventilátor"},
+  {id:8, cat:"care",     icon:"💨", price:590,            en:"Hair dryer",               cz:"Fén na vlasy"}
+];
+const CATS = {all:"🛍️",kitchen:"🍳",laundry:"🧺",cooling:"❄️",cleaning:"🧹",climate:"🌀",care:"💇"};
+
+const T = {
+ en:{all:"All products",about:"About us",search:"Search",ph:"What are you looking for?",cart:"Cart",welcome:"Welcome to vbrano",title:"Choose smartly. Live more comfortably.",sub:"Practical appliances that make everyday life easier.",offer:"View offer →",kitchen:"Kitchen",laundry:"Laundry",cooling:"Cooling",cleaning:"Cleaning",climate:"Climate",care:"Personal care",shop:"Shop now",categories:"Categories",products:"Recommended for you",empty:"No products found.",add:"Add to cart",p1:"Practical product selection",p2:"For every household",p3:"Smart shopping",aboutText:"Home appliances chosen for everyday life.",total:"Total",checkout:"Checkout",soon:"Checkout is not connected yet.",none:"Your cart is empty."},
+ cz:{all:"Všechny produkty",about:"O nás",search:"Hledat",ph:"Co právě hledáte?",cart:"Košík",welcome:"Vítejte na vbrano",title:"Vybírejte chytře. Žijte pohodlněji.",sub:"Praktické spotřebiče, které vám usnadní každý den.",offer:"Zobrazit nabídku →",kitchen:"Kuchyně",laundry:"Praní",cooling:"Chlazení",cleaning:"Úklid",climate:"Klima",care:"Osobní péče",shop:"Nakoupit",categories:"Kategorie",products:"Doporučujeme",empty:"Nic jsme nenašli.",add:"Do košíku",p1:"Praktický výběr produktů",p2:"Pro každou domácnost",p3:"Chytré nakupování",aboutText:"Domácí spotřebiče pro každodenní život.",total:"Celkem",checkout:"K pokladně",soon:"Pokladna zatím není napojená.",none:"Košík je prázdný."}
+};
+
+const EXTRA = {
+ en:{login:"Log in",track:"Track your order",guide:"All about shopping",contact:"Contact us",brands:"Popular brands",service:"Customer service",terms:"Terms and conditions",privacy:"Privacy policy",returns:"Returns and complaints",
+  h1:"How to order",a1:"Choose a product and add it to your cart. Online checkout is not open yet.",h2:"Delivery",a2:"[Add your carriers, prices and delivery times.]",h3:"Payment",a3:"[Add the payment methods you accept.]",h4:"Returns and warranty",a4:"[Add your return and warranty rules.]",
+  email:"E-mail",pass:"Password",order:"Order number",loginSoon:"Log in is not connected yet.",trackSoon:"Order tracking is not connected yet.",todo:"This text is not written yet."},
+ cz:{login:"Přihlásit se",track:"Sledovat objednávku",guide:"Vše o nákupu",contact:"Kontaktujte nás",brands:"Oblíbené značky",service:"Zákaznický servis",terms:"Obchodní podmínky",privacy:"Ochrana osobních údajů",returns:"Vrácení a reklamace",
+  h1:"Jak objednat",a1:"Vyberte produkt a vložte ho do košíku. Online pokladna zatím není otevřená.",h2:"Doprava",a2:"[Doplňte dopravce, ceny a dodací lhůty.]",h3:"Platba",a3:"[Doplňte přijímané způsoby platby.]",h4:"Vrácení a záruka",a4:"[Doplňte pravidla vrácení a záruky.]",
+  email:"E-mail",pass:"Heslo",order:"Číslo objednávky",loginSoon:"Přihlášení zatím není napojené.",trackSoon:"Sledování zatím není napojené.",todo:"Tento text zatím není napsaný."}
+};
+Object.assign(T.en, EXTRA.en);
+Object.assign(T.cz, EXTRA.cz);
+
+function openModal(type){
+  const t = T[lang];
+  $("mTitle").textContent = t[type];
+  // Placeholder forms: inputs stay disabled until a backend exists.
+  const field = (label,kind) => `<label>${label}<input type="${kind}" disabled></label>`;
+  let body = `<p>${t.todo}</p>`;
+  if(type==="login") body = `<p><b>${t.loginSoon}</b></p>${field(t.email,"email")}${field(t.pass,"password")}<button type="button" class="btn" disabled>${t.login}</button>`;
+  if(type==="track") body = `<p><b>${t.trackSoon}</b></p>${field(t.order,"text")}<button type="button" class="btn" disabled>${t.track}</button>`;
+  $("mBody").innerHTML = body;
+  $("modal").showModal();
+}
+
+let lang = "en", category = "all", query = "";
+const cart = {};
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("cs-CZ") + " Kč";
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang === "cz" ? "cs" : "en";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  $("q").placeholder = t.ph;
+  $("lang").textContent = lang === "en" ? "CZ" : "EN";
+
+  $("cats").innerHTML = Object.entries(CATS).map(([key,icon]) =>
+    `<button type="button" class="cat ${key===category?"active":""}" onclick="setCat('${key}')"><span>${icon}</span>${t[key]}</button>`).join("");
+
+  const list = PRODUCTS.filter(p => (category==="all" || p.cat===category) && plain(p[lang]).includes(plain(query)));
+  $("grid").innerHTML = list.map(p => `
+    <article class="card">
+      ${p.old ? `<div class="off">-${Math.round((1-p.price/p.old)*100)}%</div>` : ""}
+      <div class="pic">${p.img ? `<img src="${p.img}" alt="${p[lang]}">` : p.icon}</div>
+      <div class="info">
+        <div class="name">${p[lang]}</div>
+        <div><span class="price">${money(p.price)}</span>${p.old ? `<span class="old">${money(p.old)}</span>` : ""}</div>
+        <button type="button" class="btn" onclick="change(${p.id},1)">${t.add}</button>
+      </div>
+    </article>`).join("");
+  $("empty").hidden = list.length > 0;
+  renderCart();
+}
+
+function renderCart(){
+  let count = 0, total = 0;
+  const rows = PRODUCTS.filter(p => cart[p.id]).map(p => {
+    count += cart[p.id];
+    total += cart[p.id] * p.price;
+    return `<div class="row"><span>${p[lang]}<br><b>${money(p.price)}</b></span>
+      <span><button type="button" onclick="change(${p.id},-1)">−</button> ${cart[p.id]} <button type="button" onclick="change(${p.id},1)">+</button></span></div>`;
+  });
+  $("items").innerHTML = rows.join("") || `<p class="row">${T[lang].none}</p>`;
+  $("count").textContent = count;
+  $("total").textContent = money(total);
+}
+
+function change(id,step){
+  cart[id] = Math.max(0,(cart[id]||0)+step);
+  renderCart();
+}
+function setCat(key){ category = key; render(); }
+function goTo(key){ query = ""; $("q").value = ""; setCat(key); $("cats").parentElement.scrollIntoView(); }
+
+$("lang").onclick = () => { lang = lang==="en" ? "cz" : "en"; render(); };
+$("openCart").onclick = () => $("cartBox").showModal();
+$("q").oninput = e => { query = e.target.value; render(); };
+$("searchForm").onsubmit = e => { e.preventDefault(); $("products").scrollIntoView(); };
+
+render();
+</script>
 </body>
-  
 </html>
-
 
 
