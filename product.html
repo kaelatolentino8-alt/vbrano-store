@@ -277,8 +277,7 @@
       return;
     }
 
-    if (!window.supabaseClient) {
-      const client = typeof supabaseClient !== "undefined"
+  const client = typeof supabaseClient !== "undefined"
   ? supabaseClient
   : window.supabaseClient;
 
