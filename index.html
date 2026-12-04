@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"> 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vbrano | Home appliances</title>
 <style>
@@ -441,6 +441,7 @@ async function loadProducts() {
   render();
 }
 
+
 function render() {
   const t = T[lang];
 
@@ -494,30 +495,36 @@ function render() {
     const image = safeImage(p.img);
 
     return `
-      <article class="card">
+      <article class="card"
+        style="cursor:pointer"
+        onclick="openProduct(this.dataset.id)"
+        data-id="${escapeHTML(p.id)}"
+        role="link"
+        tabindex="0"
+        onkeydown="if(event.key==='Enter'){openProduct(this.dataset.id)}">
+
         <div class="pic">
           ${image
             ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">`
             : `<span>${p.icon}</span>`}
         </div>
 
- <div class="info">
-  <div class="name">${escapeHTML(p.name)}</div>
-  <div class="price">${money(p.price)}</div>
+        <div class="info">
+          <div class="name">${escapeHTML(p.name)}</div>
+          <div class="price">${money(p.price)}</div>
 
-  <div class="product-actions">
-    <button type="button" class="btn line"
-      onclick="openProduct(this.dataset.id)"
-      data-id="${escapeHTML(p.id)}">
-      ${t.details}
-    </button>
+          <div class="product-actions">
+            <button type="button" class="btn line"
+              onclick="event.stopPropagation(); openProduct(this.closest('.card').dataset.id)">
+              ${t.details}
+            </button>
 
-    <button type="button" class="btn"
-      onclick="change('${escapeHTML(p.id)}',1)">
-      ${t.add}
-    </button>
-  </div>
-</div>
+            <button type="button" class="btn"
+              onclick="event.stopPropagation(); change('${escapeHTML(p.id)}',1)">
+              ${t.add}
+            </button>
+          </div>
+        </div>
       </article>
     `;
   }).join("");
@@ -528,32 +535,12 @@ function render() {
   renderCart();
 }
 
+
 function openProduct(id) {
-  const p = PRODUCTS.find(item => String(item.id) === String(id));
-  if (!p) return;
+  if (!id) return;
 
-  const image = safeImage(p.img);
-
-  $("mTitle").textContent = p.name;
-
-  $("mBody").innerHTML = `
-    ${image
-      ? `<img class="product-detail-image" src="${escapeHTML(image)}" alt="${escapeHTML(p.name)}">`
-      : `<div class="pic">${p.icon}</div>`}
-
-    <div class="price">${money(p.price)}</div>
-
-    <p class="product-description">
-      ${escapeHTML(p.description || T[lang].noDescription)}
-    </p>
-
-    <button type="button" class="btn" style="width:100%"
-      onclick="change('${escapeHTML(p.id)}',1); modal.close()">
-      ${T[lang].add}
-    </button>
-  `;
-
-  document.getElementById("modal").showModal();
+  window.location.href =
+    "product.html?id=" + encodeURIComponent(id);
 }
 
 function openModal(type) {
