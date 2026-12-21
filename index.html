@@ -4,8 +4,21 @@
 <meta charset="UTF-8"> 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vbrano | Home appliances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#e4572e;--brand-dark:#bf3f1b;--navy:#182338;--accent:#ffc247;--bg:#f4f4f6;--card:#fff;--text:#23252b;--muted:#6f737d;--line:#e6e6ea}
+:root {
+  --brand: #74432f;
+  --brand-dark: #543021;
+  --navy: #74432f;
+  --accent: #e9b84c;
+  --bg: #f8f1e5;
+  --card: #fffdf9;
+  --text: #493126;
+  --muted: #927d6e;
+  --line: #eadfd1;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -141,6 +154,130 @@ section,footer{scroll-margin-top:130px}
   color: var(--muted);
   line-height: 1.6;
   margin: 12px 0;
+}
+  /* MOOCHI BRAND REDESIGN */
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--bg);
+}
+
+h1, h2, h3, .logo {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+header {
+  background: #fffdf9;
+  border-bottom: 1px solid var(--line);
+  color: var(--brand);
+}
+
+.top a,
+.top button,
+.logo,
+.cart-btn {
+  color: var(--brand);
+}
+
+.logo {
+  font-size: 38px;
+  letter-spacing: 0;
+}
+
+.logo b {
+  color: var(--accent);
+}
+
+.cart-btn {
+  background: #f8f1e5;
+}
+
+.banner {
+  background: #ead8c2;
+  color: var(--brand);
+  border-radius: 4px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.banner h1 {
+  font-size: clamp(38px, 5vw, 58px);
+}
+
+.banner p,
+.eyebrow {
+  color: var(--brand);
+}
+
+.banner::after {
+  content: "🍪";
+  opacity: .18;
+}
+
+.btn.gold {
+  background: var(--brand);
+  color: white;
+}
+
+.btn.line {
+  background: transparent;
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.tile {
+  background: #e8bfc0;
+  border-radius: 4px;
+}
+
+.tile:last-child {
+  background: #f2dfad;
+}
+
+.panel {
+  background: transparent;
+}
+
+.card,
+.cat {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.card {
+  background: #fffdf9;
+}
+
+.pic {
+  background: #f2e9dc;
+}
+
+.price {
+  color: var(--brand);
+}
+
+.cat:hover,
+.cat.active {
+  background: #f2dfad;
+  border-color: var(--brand);
+}
+
+.cats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+footer {
+  background: var(--brand);
+  color: #fff8ed;
+}
+
+@media(max-width:800px) {
+  .cats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
